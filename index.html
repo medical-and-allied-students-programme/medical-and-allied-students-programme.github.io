@@ -279,7 +279,7 @@
 </script>
 
   <script>
-    var FORM_TYPE = (function(){var p=(new URLSearchParams(location.search).get('page')||'').toLowerCase();if(p==='vote')p='survey';if(['survey','speaker','register','feedback','brief','library'].indexOf(p)<0){location.replace('admin.html');return 'none';}return p;})();
+    var FORM_TYPE = (function(){var p=(new URLSearchParams(location.search).get('page')||'').toLowerCase();if(p==='vote')p='survey';if(p==='admin'){location.replace('admin.html');return 'none';}if(['survey','speaker','register','feedback','brief','library'].indexOf(p)<0)p='home';return p;})();
     var SESSION_ID = (new URLSearchParams(location.search).get('s')||'').replace(/[^A-Za-z0-9]/g,'');
     var TOKEN = (new URLSearchParams(location.search).get('k')||'').replace(/[^A-Za-z0-9]/g,'');
     var BASE_URL = (location.origin + location.pathname.replace(/[^/]*$/, ''));
@@ -573,9 +573,38 @@
       if ($('#more')) $('#more').onclick = function () { PAGES.library.shown = shown + 10; render(); };
     };
 
+    PAGES.home = function () {
+      var open = (DATA && DATA.open) || [];
+      var top = document.querySelector('header.top'); if (top) top.style.display = 'none';
+      function link(href, title, sub, ghost) {
+        return '<a class="btn block' + (ghost ? ' ghost' : '') + '" href="' + esc(href) + '" style="height:auto;min-height:60px;padding:10px 16px;flex-direction:column;gap:2px;white-space:normal;text-align:center">' +
+          '<span>' + esc(title) + '</span>' + (sub ? '<small style="font-weight:400;opacity:.85;font-size:.8rem">' + esc(sub) + '</small>' : '') + '</a>';
+      }
+      var live = open.map(function (s) {
+        var when = [prettyDate(s.date, true), s.time].filter(Boolean).join(' · ');
+        return (s.reg ? link(pageUrl('register', s.id), 'Register: ' + eventLabel(s), [s.title, when].filter(Boolean).join(' · ')) : '') +
+          (s.fb ? link(pageUrl('feedback', s.id), 'Feedback: ' + eventLabel(s), s.title, true) : '');
+      }).join('');
+      app.innerHTML = '<div class="stack" style="gap:14px">' +
+        '<div class="hero"><span class="tag">Umoor Sehhat</span><h1 style="font-size:1.45rem;line-height:1.25">Medical and Allied Health Students Programme</h1>' +
+        '<span class="sub">Live online sessions where doctors and healthcare professionals share practical skills, real cases and career guidance, on the topics students ask for.' +
+        (DATA && DATA.held ? ' ' + DATA.held + ' events held so far.' : '') + '</span></div>' +
+        (live ? '<div class="stack" style="gap:10px"><span class="k">Open now</span>' + live + '</div>' : (DATA ? '' : '<p class="muted" style="margin:0">Checking for open sessions…</p>')) +
+        '<div class="stack" style="gap:10px"><span class="k">For students</span>' +
+        link(pageUrl('survey'), 'Student needs survey', '2 minutes · tell us what to cover next') +
+        link(pageUrl('library'), 'Past sessions', 'Recordings and slides', true) + '</div>' +
+        '<div class="stack" style="gap:10px"><span class="k">For doctors and speakers</span>' +
+        link(pageUrl('speaker'), 'Speak to students', '2 minutes · offer one session') + '</div>' +
+        '<p class="muted" style="font-size:.82rem;text-align:center;margin:4px 0 0">Dates, Zoom links and reminders are shared on WhatsApp.</p></div>';
+    };
+
     function render() { (PAGES[FORM_TYPE] || function () { app.innerHTML = '<p class="msg bad">This page does not exist.</p>'; })(); window.scrollTo(0, 0); }
 
     if (FORM_TYPE === 'survey' || FORM_TYPE === 'speaker') render();
+    else if (FORM_TYPE === 'home') { // show the buttons at once, then add any open sessions
+      render();
+      run('getPublicData', 'home').then(function (d) { if (d && d.ok) { DATA = d; render(); } }).catch(function () { DATA = { open: [] }; render(); });
+    }
     else run('getPublicData', FORM_TYPE, SESSION_ID, TOKEN).then(function (d) {
       if (!d.ok) { app.innerHTML = '<p class="msg bad">' + esc(d.message) + '</p>'; return; }
       DATA = d; render();

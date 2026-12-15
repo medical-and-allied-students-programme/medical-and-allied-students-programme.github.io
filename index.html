@@ -320,9 +320,17 @@
       $all('input[type=checkbox],input[type=radio]', f).forEach(function (i) { groups[i.name] = groups[i.name] || []; if (i.checked) groups[i.name].push(i.value); });
       Object.keys(groups).forEach(function (k) { VALUES[k] = groups[k].join(' | '); });
     }
+    function itsField() {
+      return field('its', 'ITS ID', '<input type="text" id="its" name="its" required inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" placeholder="8-digit ITS ID"' +
+        ' oninput="this.value=this.value.replace(/[^0-9]/g,\'\').slice(0,8);this.setCustomValidity(\'\')" value="' + esc(VALUES.its) + '">');
+    }
     function missing(f) {
       var bad = $all('[required]', f).filter(function (i) { return !String(i.value).trim(); });
       if (bad.length) { bad[0].focus(); return true; }
+      var its = f.querySelector('input[name=its]');
+      if (its && !/^[0-9]{8}$/.test(its.value)) {
+        its.setCustomValidity('Please enter your 8-digit ITS ID.'); its.reportValidity(); its.focus(); return 'its';
+      }
       return false;
     }
     function err(msg) { var o = $('#out'); o.innerHTML = '<p class="msg bad" role="alert">' + esc(msg) + '</p>'; o.scrollIntoView({ block: 'nearest' }); }
@@ -351,6 +359,7 @@
         app.innerHTML = '<form id="f" class="stack" novalidate>' + progress(1, 2) +
           '<div><h1>Help shape next term</h1><p class="lead">Your answers decide which sessions we run next.</p></div>' + HP +
           field('name', 'Full name', text('name', { ac: 'name' }), true) +
+          itsField() +
           field('whatsapp', 'WhatsApp number', text('whatsapp', { type: 'tel', ph: '+91 98765 43210', ac: 'tel' }), true) +
           '<div class="grid2f">' + field('course', 'Course', select('course', COURSES, true)) + field('year', 'Year', select('year', YEARS, true)) + '</div>' +
           field('college', 'College', text('college'), true) +
@@ -359,7 +368,7 @@
           '<div class="stickybar"><button class="block" type="submit">Continue</button></div></form>';
         $('#f').onsubmit = function (e) {
           e.preventDefault(); keep(this);
-          if (missing(this)) return err('Please choose your course and year, and add your city.');
+          var miss = missing(this); if (miss) return err(miss === 'its' ? 'Please enter your 8-digit ITS ID.' : 'Please choose your course and year, and add your city.');
           STEP = 2; render();
         };
         return;
@@ -407,6 +416,7 @@
         app.innerHTML = '<form id="f" class="stack" novalidate>' + progress(1, 2) +
           '<div><h1>Speak to students</h1><p class="lead">Give one live online session on what you know best. We confirm your date on WhatsApp.</p></div>' + HP +
           field('name', 'Name, as it should appear on the poster', text('name', { req: true, ph: 'Dr …' })) +
+          itsField() +
           field('credentials', 'Qualifications', text('credentials', { req: true, ph: 'e.g. MBBS, MS, MCh' })) +
           field('designation', 'Current role', text('designation', { req: true, ph: 'e.g. Consultant Cardiologist' })) +
           '<div class="grid2f">' + field('institution', 'Hospital or institution', text('institution', { req: true })) + field('city', 'City, country', text('city', { req: true })) + '</div>' +
@@ -415,7 +425,7 @@
           '<div id="out"></div><div class="stickybar"><button class="block" type="submit">Continue</button></div></form>';
         $('#f').onsubmit = function (e) {
           e.preventDefault(); keep(this);
-          if (missing(this)) return err('Please fill in the fields above; only email is optional.');
+          var miss = missing(this); if (miss) return err(miss === 'its' ? 'Please enter your 8-digit ITS ID.' : 'Please fill in the fields above; only email is optional.');
           STEP = 2; render();
         };
         return;
@@ -456,6 +466,7 @@
       app.innerHTML = '<form id="f" class="stack" novalidate>' + sessionHero(s) +
         '<div><h2 style="font-size:1.25rem">Save your seat</h2><p class="hint" style="margin:0">The Zoom link comes to your WhatsApp on the day.</p></div>' + HP +
         field('name', 'Full name', text('name', { req: true, ac: 'name' })) +
+        itsField() +
         field('whatsapp', 'WhatsApp number', text('whatsapp', { type: 'tel', req: true, ph: '+91 98765 43210', ac: 'tel' })) +
         '<div class="grid2f">' + field('course', 'Course', select('course', COURSES)) + field('year', 'Year', select('year', YEARS)) + '</div>' +
         field('question', 'Your question for the speaker', area('question'), true) +
@@ -464,7 +475,7 @@
       var f = $('#f');
       f.onsubmit = function (e) {
         e.preventDefault(); keep(f);
-        if (missing(f)) return err('Please add your name and WhatsApp number.');
+        var miss = missing(f); if (miss) return err(miss === 'its' ? 'Please enter your 8-digit ITS ID.' : 'Please add your name and WhatsApp number.');
         var p = Object.assign({}, VALUES, { sessionId: s.id, website: f.website.value });
         send('register', p, $('#go'), 'Register').then(function (res) {
           if (!res) return;
@@ -487,6 +498,7 @@
         '<fieldset style="border:0;margin:0;padding:0"><legend class="lbl">Your rating</legend><div class="rate">' +
         [1, 2, 3, 4, 5].map(function (n) { return '<label><input type="radio" name="rating" value="' + n + '"><span>' + n + '</span></label>'; }).join('') +
         '</div><div class="row-s" style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-top:6px"><span>Not useful</span><span>Excellent</span></div></fieldset>' +
+        itsField() +
         field('action', 'One thing you will do differently', area('action', 'e.g. Check the axis before reading any ECG'), true) +
         field('nextTopic', 'What should we cover next?', text('nextTopic')) +
         field('comment', 'Anything else?', text('comment'), true) +
@@ -495,6 +507,7 @@
       f.onsubmit = function (e) {
         e.preventDefault(); keep(f);
         if (!VALUES.rating) return err('Please choose a rating from 1 to 5.');
+        var miss = missing(f); if (miss) return err(miss === 'its' ? 'Please enter your 8-digit ITS ID.' : 'Please enter your 8-digit ITS ID.');
         var p = Object.assign({}, VALUES, { sessionId: s.id, website: f.website.value });
         send('feedback', p, $('#go'), 'Send feedback').then(function (res) {
           if (res) done('Thank you for your feedback', 'It decides what we cover next.', '<a class="btn ghost block" href="' + esc(pageUrl('library')) + '">Watch past sessions</a>');

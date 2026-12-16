@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+<meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Medical and Allied Health Students Programme</title>
   <script>window.API_URL = "https://script.google.com/macros/s/AKfycbykw74JxUOsAoXJ0wN-SCt_rvj7MrtP8C9KhXtmgreYF0d7gNaaFYUHeqs15RMJTSlZpQ/exec";</script>
-
-  
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
   :root {
@@ -133,495 +131,617 @@
   .scroll { overflow-x: auto; }
   @media print { .noprint { display: none !important; } body { background: #fff; } .card { border: none; } }
 </style>
-
 </head>
 <body>
-  <header class="top"><div style="max-width:560px;margin:0 auto"><b>Medical and Allied Health Students Programme</b><small>Umoor Sehhat</small></div></header>
-  <main class="wrap" id="app"><p class="muted">Loading…</p></main>
+<header class="top"><div style="max-width:560px;margin:0 auto"><b>Medical and Allied Health Students Programme</b><small>Umoor Sehhat</small></div></header>
+<main class="wrap" id="app"><p class="muted">Loading…</p></main>
 
-  <script>
-  var TRACKS = [
-    'Clinical reasoning', 'Emergencies and red flags', 'ECG, ABG and X-ray reading', 'Prescribing and ward skills',
-    'Communication and ethics', 'Research and case reports', 'Career and specialty', 'PG exams and pathways abroad',
-    'Wellbeing, purpose and faith', 'Allied health (nutrition, physio, nursing)'
-  ];
-  var TRACK_INFO = {
-    'Clinical reasoning': 'History, examination and working out a differential diagnosis',
-    'Emergencies and red flags': 'Spotting red flags and managing acute cases',
-    'ECG, ABG and X-ray reading': 'Step-by-step interpretation of ECGs, blood gases and X-rays',
-    'Prescribing and ward skills': 'Safe prescribing, drug interactions and daily ward work',
-    'Communication and ethics': 'Talking to patients, consent and ethical dilemmas',
-    'Research and case reports': 'Starting research, writing case reports and presenting',
-    'Career and specialty': 'Choosing a specialty and what training involves',
-    'PG exams and pathways abroad': 'PG exam strategy and training overseas',
-    'Wellbeing, purpose and faith': 'Burnout, balance, purpose and faith in medicine',
-    'Allied health (nutrition, physio, nursing)': 'Nutrition, physiotherapy and nursing roles and careers'
-  };
-  var COURSES = ['MBBS', 'BDS', 'BPT (Physiotherapy)', 'BHMS', 'BAMS', 'Nursing', 'Nutrition / Dietetics', 'Pharmacy', 'Other'];
-  var YEARS = ['1st year', '2nd year', '3rd year', 'Final year', 'Intern', 'Graduate / PG aspirant'];
-  var FORMATS = ['Doctor Talk', 'Clinical Masterclass', 'Expert Panel', 'Mentor Circle'];
-  var DAYS = ['Friday', 'Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Any weekday', 'Weekends only', 'Weekdays only'];
-  var SLOTS = ['6:00 PM IST', '6:30 PM IST', '7:00 PM IST', '7:30 PM IST', '8:00 PM IST', '8:30 PM IST', '9:00 PM IST', '9:30 PM IST'];
+<script>
+var TRACKS = [
+  'Clinical reasoning', 'Emergencies and red flags', 'ECG, ABG and X-ray reading', 'Prescribing and ward skills',
+  'Communication and ethics', 'Research and case reports', 'Career and specialty', 'PG exams and pathways abroad',
+  'Wellbeing, purpose and faith', 'Allied health (nutrition, physio, nursing)'
+];
+var TRACK_INFO = {
+  'Clinical reasoning': 'History, examination and working out a differential diagnosis',
+  'Emergencies and red flags': 'Spotting red flags and managing acute cases',
+  'ECG, ABG and X-ray reading': 'Step-by-step interpretation of ECGs, blood gases and X-rays',
+  'Prescribing and ward skills': 'Safe prescribing, drug interactions and daily ward work',
+  'Communication and ethics': 'Talking to patients, consent and ethical dilemmas',
+  'Research and case reports': 'Starting research, writing case reports and presenting',
+  'Career and specialty': 'Choosing a specialty and what training involves',
+  'PG exams and pathways abroad': 'PG exam strategy and training overseas',
+  'Wellbeing, purpose and faith': 'Burnout, balance, purpose and faith in medicine',
+  'Allied health (nutrition, physio, nursing)': 'Nutrition, physiotherapy and nursing roles and careers'
+};
+var COURSES = ['MBBS', 'BDS', 'BPT (Physiotherapy)', 'BHMS', 'BAMS', 'Nursing', 'Nutrition / Dietetics', 'Pharmacy', 'Other'];
+var YEARS = ['1st year', '2nd year', '3rd year', 'Final year', 'Intern', 'Graduate / PG aspirant'];
+var FORMATS = ['Doctor Talk', 'Clinical Masterclass', 'Expert Panel', 'Mentor Circle'];
+var DAYS = ['Friday', 'Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Any weekday', 'Weekends only', 'Weekdays only'];
+var SLOTS = ['6:00 PM IST', '6:30 PM IST', '7:00 PM IST', '7:30 PM IST', '8:00 PM IST', '8:30 PM IST', '9:00 PM IST', '9:30 PM IST'];
 
-  function esc(v) {
-    return String(v === undefined || v === null ? '' : v)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  }
-  function $(sel, root) { return (root || document).querySelector(sel); }
-  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+var LIST_DEFAULTS = {
+  formats: [
+    { name: 'Doctor Talk', desc: 'One expert shares experience or career guidance', state: 'active', min: 1, max: 1 },
+    { name: 'Clinical Masterclass', desc: 'Hands-on skill teaching (ECG, ABG, X-ray…)', state: 'active', min: 1, max: 1 },
+    { name: 'Expert Panel', desc: 'Multidisciplinary or collaborative sessions', state: 'active', min: 2, max: 4 },
+    { name: 'Mentor Circle', desc: 'Small-group Q&A or mentoring', state: 'active', min: 1, max: 2 }
+  ],
+  areas: TRACKS.map(function (t) { return { name: t, desc: TRACK_INFO[t] || '', state: 'active' }; }),
+  courses: COURSES.map(function (c) { return { name: c, desc: '', state: 'active' }; }),
+  years: YEARS.map(function (y) { return { name: y, desc: '', state: 'active' }; })
+};
 
-  function chipsHtml(name, options, type) {
-    return '<div class="chips">' + options.map(function (o) {
-      return '<label class="chip"><input type="' + (type || 'checkbox') + '" name="' + esc(name) + '" value="' + esc(o) +
-        '"><span>' + esc(o) + '</span></label>';
-    }).join('') + '</div>';
-  }
-  function chipsHtmlWithInfo(name, options, infoMap, type) {
-    return '<div class="chips">' + options.map(function (o) {
-      var info = infoMap && infoMap[o] ? infoMap[o] : '';
-      return '<label class="chip"><input type="' + (type || 'checkbox') + '" name="' + esc(name) + '" value="' + esc(o) +
-        '"><span><div style="font-weight:600">' + esc(o) + '</div>' + (info ? '<div style="font-size:0.85rem;margin-top:4px;color:#666">' + esc(info) + '</div>' : '') + '</span></label>';
-    }).join('') + '</div>';
-  }
-  function selectHtml(name, options, placeholder) {
-    return '<select name="' + esc(name) + '"><option value="">' + esc(placeholder || 'Choose…') + '</option>' +
-      options.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select>';
-  }
-  function checkedValues(form, name) {
-    return $all('input[name="' + name + '"]:checked', form).map(function (i) { return i.value; });
-  }
-  function ordinal(n) {
-    n = parseInt(n, 10); if (!n) return '';
-    var s = ['th', 'st', 'nd', 'rd'], v = n % 100;
-    return n + (s[(v - 20) % 10] || s[v] || s[0]);
-  }
-  function prettyDate(iso, withDay) {
-    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '';
-    var p = iso.split('-').map(Number);
-    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
-    var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    var core = ordinal(p[2]) + ' ' + months[p[1] - 1] + ' ' + p[0];
-    return withDay ? days[d.getUTCDay()] + ', ' + core : core;
-  }
-  /** Reads an image file, shrinks it to maxSide px, returns {name, mime, b64}. */
-  function readImage(file, maxSide) {
-    return new Promise(function (resolve, reject) {
-      if (!file) return resolve(null);
-      var r = new FileReader();
-      r.onerror = reject;
-      r.onload = function () {
-        var img = new Image();
-        img.onerror = function () { reject(new Error('That file is not an image.')); };
-        img.onload = function () {
-          var k = Math.min(1, (maxSide || 900) / Math.max(img.width, img.height));
-          var c = document.createElement('canvas');
-          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-          var cx = c.getContext('2d'); cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, c.width, c.height); cx.drawImage(img, 0, 0, c.width, c.height);
-          var url = c.toDataURL('image/jpeg', 0.88);
-          resolve({ name: file.name, mime: 'image/jpeg', b64: url.split(',')[1], dataUrl: url });
-        };
-        img.src = r.result;
+function normalizeLists(raw) {
+  var parsed = raw;
+  if (typeof raw === 'string') { try { parsed = JSON.parse(raw || 'null'); } catch (e) { parsed = null; } }
+  var out = {};
+  Object.keys(LIST_DEFAULTS).forEach(function (k) {
+    var src = parsed && Array.isArray(parsed[k]) && parsed[k].length ? parsed[k] : LIST_DEFAULTS[k];
+    out[k] = src.map(function (it) {
+      var o = {
+        name: String(it && it.name || '').trim(),
+        desc: String(it && it.desc || '').trim(),
+        state: ['active', 'paused', 'archived'].indexOf(it && it.state) >= 0 ? it.state : 'active'
       };
-      r.readAsDataURL(file);
+      if (k === 'formats') {
+        o.min = Math.min(8, Math.max(1, parseInt(it && it.min, 10) || 1));
+        o.max = Math.min(8, Math.max(o.min, parseInt(it && it.max, 10) || 1));
+      }
+      return o;
+    }).filter(function (it) { return !!it.name; });
+  });
+  return out;
+}
+function listItems(lists, key, mode) {
+  var arr = normalizeLists(lists)[key] || [];
+  if (mode === 'public') return arr.filter(function (i) { return i.state === 'active'; });
+  if (mode === 'admin') return arr.filter(function (i) { return i.state !== 'archived'; });
+  return arr;
+}
+function listNames(lists, key, mode, extra) {
+  var names = listItems(lists, key, mode).map(function (i) { return i.name; });
+  var seen = {};
+  names.forEach(function (n) { seen[n] = true; });
+  (Array.isArray(extra) ? extra : extra ? [extra] : []).forEach(function (n) {
+    n = String(n || '').trim();
+    if (n && !seen[n]) { seen[n] = true; names.push(n); }
+  });
+  return names;
+}
+function listInfoMap(lists, key) {
+  var m = {};
+  listItems(lists, key, 'all').forEach(function (i) { if (i.desc) m[i.name] = i.desc; });
+  return m;
+}
+function formatMeta(lists, name) {
+  var items = listItems(lists, 'formats', 'all');
+  var low = String(name || '').trim().toLowerCase();
+  for (var i = 0; i < items.length; i++) {
+    if (items[i].name.toLowerCase() === low) return items[i];
+  }
+  return { name: name || 'Doctor Talk', desc: '', state: 'active', min: 1, max: 1 };
+}
+function splitAreas(v) {
+  return String(v || '').split('|').map(function (x) { return x.trim(); }).filter(Boolean);
+}
+function areaDisplay(v) {
+  return splitAreas(v).map(trackName).join(' × ');
+}
+function coList(s) {
+  if (!s || !s.coSpeakers) return [];
+  if (Array.isArray(s.coSpeakers)) return s.coSpeakers;
+  try { var a = JSON.parse(s.coSpeakers || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+}
+function speakersOf(s) {
+  if (!s) return [];
+  if (Array.isArray(s.speakers) && s.speakers.length) return s.speakers;
+  var out = [];
+  if (s.speakerName) out.push({ name: s.speakerName, creds: s.speakerCreds || '', role: s.speakerRole || '', part: s.leadPart || '' });
+  coList(s).forEach(function (c) {
+    if (c && c.name) out.push({ name: c.name, creds: c.creds || '', role: c.role || '', part: c.part || '' });
+  });
+  return out;
+}
+function speakerNamesText(s) {
+  var names = speakersOf(s).map(function (x) { return x.name; }).filter(Boolean);
+  if (!names.length) return '';
+  if (names.length === 1) return names[0];
+  if (names.length === 2) return names[0] + ' & ' + names[1];
+  return names.slice(0, -1).join(', ') + ' & ' + names[names.length - 1];
+}
+
+function esc(v) {
+  return String(v === undefined || v === null ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function $(sel, root) { return (root || document).querySelector(sel); }
+function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+function chipsHtml(name, options, type) {
+  return '<div class="chips">' + options.map(function (o) {
+    return '<label class="chip"><input type="' + (type || 'checkbox') + '" name="' + esc(name) + '" value="' + esc(o) +
+      '"><span>' + esc(o) + '</span></label>';
+  }).join('') + '</div>';
+}
+function chipsHtmlWithInfo(name, options, infoMap, type) {
+  return '<div class="chips">' + options.map(function (o) {
+    var info = infoMap && infoMap[o] ? infoMap[o] : '';
+    return '<label class="chip"><input type="' + (type || 'checkbox') + '" name="' + esc(name) + '" value="' + esc(o) +
+      '"><span><div style="font-weight:600">' + esc(o) + '</div>' + (info ? '<div style="font-size:0.85rem;margin-top:4px;color:#666">' + esc(info) + '</div>' : '') + '</span></label>';
+  }).join('') + '</div>';
+}
+function selectHtml(name, options, placeholder) {
+  return '<select name="' + esc(name) + '"><option value="">' + esc(placeholder || 'Choose…') + '</option>' +
+    options.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select>';
+}
+function checkedValues(form, name) {
+  return $all('input[name="' + name + '"]:checked', form).map(function (i) { return i.value; });
+}
+function ordinal(n) {
+  n = parseInt(n, 10); if (!n) return '';
+  var s = ['th', 'st', 'nd', 'rd'], v = n % 100;
+  return n + (s[(v - 20) % 10] || s[v] || s[0]);
+}
+function prettyDate(iso, withDay) {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '';
+  var p = iso.split('-').map(Number);
+  var d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+  var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var core = ordinal(p[2]) + ' ' + months[p[1] - 1] + ' ' + p[0];
+  return withDay ? days[d.getUTCDay()] + ', ' + core : core;
+}
+/** Reads an image file, shrinks it to maxSide px, returns {name, mime, b64}. */
+function readImage(file, maxSide) {
+  return new Promise(function (resolve, reject) {
+    if (!file) return resolve(null);
+    var r = new FileReader();
+    r.onerror = reject;
+    r.onload = function () {
+      var img = new Image();
+      img.onerror = function () { reject(new Error('That file is not an image.')); };
+      img.onload = function () {
+        var k = Math.min(1, (maxSide || 900) / Math.max(img.width, img.height));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        var cx = c.getContext('2d'); cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, c.width, c.height); cx.drawImage(img, 0, 0, c.width, c.height);
+        var url = c.toDataURL('image/jpeg', 0.88);
+        resolve({ name: file.name, mime: 'image/jpeg', b64: url.split(',')[1], dataUrl: url });
+      };
+      img.src = r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+function run(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  if (window.API_URL) { // website version: talk to the Apps Script backend without any Google sign-in
+    return fetch(window.API_URL, {
+      method: 'POST', credentials: 'omit', redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ fn: fn, args: args })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('The server did not answer (' + r.status + ').');
+      return r.json();
+    }).then(function (j) {
+      if (j && j.__error) throw new Error(j.__error);
+      return j ? j.result : null;
     });
   }
-  function run(fn) {
-    var args = Array.prototype.slice.call(arguments, 1);
-    if (window.API_URL) { // website version: talk to the Apps Script backend without any Google sign-in
-      return fetch(window.API_URL, {
-        method: 'POST', credentials: 'omit', redirect: 'follow',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ fn: fn, args: args })
-      }).then(function (r) {
-        if (!r.ok) throw new Error('The server did not answer (' + r.status + ').');
-        return r.json();
-      }).then(function (j) {
-        if (j && j.__error) throw new Error(j.__error);
-        return j ? j.result : null;
-      });
-    }
-    return new Promise(function (resolve, reject) {
-      var r = google.script.run.withSuccessHandler(resolve).withFailureHandler(function (e) { reject(e); });
-      r[fn].apply(r, args);
-    });
-  }
-  var TICK = '<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
-  /** "17th Event · Doctor Talk" — one running number across every format. */
-  function eventLabel(s) { return (s && s.number ? ordinal(s.number) + ' Event · ' : '') + ((s && s.format) || 'Doctor Talk'); }
-  function trackName(t) { return String(t || '').replace(/\s*\(.*\)$/, ''); }
-  function normQ(q) { return String(q || '').toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim(); }
-  /** 24-hour [h, m] from "8:00 PM". */
-  function parseTime(t) {
-    var m = String(t || '').match(/(\d{1,2})[:.](\d{2})\s*(am|pm)?/i); if (!m) return [20, 0];
-    var h = parseInt(m[1], 10) % 12; if (/pm/i.test(m[3] || 'pm')) h += 12; return [h, parseInt(m[2], 10)];
-  }
-  /** Google Calendar link for a session (IST), 60 minutes unless told otherwise. */
-  function calendarLink(s, details, minutes) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(s.date || '')) return '';
-    var hm = parseTime(s.time), p = s.date.split('-').map(Number);
-    var start = new Date(Date.UTC(p[0], p[1] - 1, p[2], hm[0], hm[1]) - 330 * 60000);
-    var end = new Date(start.getTime() + (minutes || 60) * 60000);
-    var f = function (d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
-    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(eventLabel(s) + ': ' + (s.title || '')) +
-      '&dates=' + f(start) + '/' + f(end) + '&details=' + encodeURIComponent(details || '');
-  }
-  function optionCards(name, options, info, type) {
-    return '<div class="opts">' + options.map(function (o) {
-      return '<label class="ocard"><input type="' + (type || 'checkbox') + '" name="' + esc(name) + '" value="' + esc(o) + '"><span class="box" aria-hidden="true">' + TICK + '</span>' +
-        '<span><b>' + esc(trackName(o)) + '</b>' + (info && info[o] ? '<small>' + esc(info[o]) + '</small>' : '') + '</span></label>';
-    }).join('') + '</div>';
-  }
-  function setChecked(form, name, values) {
-    values = values || [];
-    $all('input[name="' + name + '"]', form).forEach(function (i) { i.checked = values.indexOf(i.value) >= 0; });
-  }
+  return new Promise(function (resolve, reject) {
+    var r = google.script.run.withSuccessHandler(resolve).withFailureHandler(function (e) { reject(e); });
+    r[fn].apply(r, args);
+  });
+}
+var TICK = '<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
+/** "17th Event · Doctor Talk" — one running number across every format. */
+function eventLabel(s) { return (s && s.number ? ordinal(s.number) + ' Event · ' : '') + ((s && s.format) || 'Doctor Talk'); }
+function trackName(t) { return String(t || '').replace(/\s*\(.*\)$/, ''); }
+function normQ(q) { return String(q || '').toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim(); }
+/** 24-hour [h, m] from "8:00 PM". */
+function parseTime(t) {
+  var m = String(t || '').match(/(\d{1,2})[:.](\d{2})\s*(am|pm)?/i); if (!m) return [20, 0];
+  var h = parseInt(m[1], 10) % 12; if (/pm/i.test(m[3] || 'pm')) h += 12; return [h, parseInt(m[2], 10)];
+}
+/** Google Calendar link for a session (IST), 60 minutes unless told otherwise. */
+function calendarLink(s, details, minutes) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s.date || '')) return '';
+  var hm = parseTime(s.time), p = s.date.split('-').map(Number);
+  var start = new Date(Date.UTC(p[0], p[1] - 1, p[2], hm[0], hm[1]) - 330 * 60000);
+  var end = new Date(start.getTime() + (minutes || 60) * 60000);
+  var f = function (d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(eventLabel(s) + ': ' + (s.title || '')) +
+    '&dates=' + f(start) + '/' + f(end) + '&details=' + encodeURIComponent(details || '');
+}
+function optionCards(name, options, info, type, keepExact) {
+  return '<div class="opts">' + options.map(function (o) {
+    return '<label class="ocard"><input type="' + (type || 'checkbox') + '" name="' + esc(name) + '" value="' + esc(o) + '"><span class="box" aria-hidden="true">' + TICK + '</span>' +
+      '<span><b>' + esc(keepExact ? o : trackName(o)) + '</b>' + (info && info[o] ? '<small>' + esc(info[o]) + '</small>' : '') + '</span></label>';
+  }).join('') + '</div>';
+}
+function setChecked(form, name, values) {
+  values = values || [];
+  $all('input[name="' + name + '"]', form).forEach(function (i) { i.checked = values.indexOf(i.value) >= 0; });
+}
 </script>
+<script>
+var FORM_TYPE = (function(){var p=(new URLSearchParams(location.search).get('page')||'').toLowerCase();if(p==='vote')p='survey';if(p==='admin'){location.replace('admin.html');return 'none';}if(['survey','speaker','register','feedback','brief','library'].indexOf(p)<0)p='home';return p;})();
+var SESSION_ID = (new URLSearchParams(location.search).get('s')||'').replace(/[^A-Za-z0-9]/g,'');
+var TOKEN = (new URLSearchParams(location.search).get('k')||'').replace(/[^A-Za-z0-9]/g,'');
+var BASE_URL = (location.origin + location.pathname.replace(/[^/]*$/, ''));
+var app = document.getElementById('app');
+var DATA = null; // what the server sent for this page
+var STEP = 1; // current step of a two-step form
+var VALUES = {}; // answers kept between steps
+var HP = '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">';
 
-  <script>
-    var FORM_TYPE = (function(){var p=(new URLSearchParams(location.search).get('page')||'').toLowerCase();if(p==='vote')p='survey';if(p==='admin'){location.replace('admin.html');return 'none';}if(['survey','speaker','register','feedback','brief','library'].indexOf(p)<0)p='home';return p;})();
-    var SESSION_ID = (new URLSearchParams(location.search).get('s')||'').replace(/[^A-Za-z0-9]/g,'');
-    var TOKEN = (new URLSearchParams(location.search).get('k')||'').replace(/[^A-Za-z0-9]/g,'');
-    var BASE_URL = (location.origin + location.pathname.replace(/[^/]*$/, ''));
-    var app = document.getElementById('app');
-    var DATA = null;      // what the server sent for this page
-    var STEP = 1;         // current step of a two-step form
-    var VALUES = {};      // answers kept between steps
-    var HP = '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">';
+function pageUrl(page, s) { return BASE_URL + '?page=' + page + (s ? '&s=' + encodeURIComponent(s) : ''); }
+function field(id, label, input, optional) {
+  return '<div class="field"><label for="' + id + '">' + label + (optional ? ' <span class="opt">(optional)</span>' : '') + '</label>' + input + '</div>';
+}
+function text(name, opts) {
+  opts = opts || {};
+  return '<input type="' + (opts.type || 'text') + '" id="' + name + '" name="' + name + '"' + (opts.req ? ' required' : '') +
+    (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : '') + (opts.ac ? ' autocomplete="' + opts.ac + '"' : '') +
+    (opts.type === 'tel' ? ' inputmode="tel"' : '') + ' value="' + esc(VALUES[name]) + '">';
+}
+function select(name, options, req) {
+  return '<select id="' + name + '" name="' + name + '"' + (req ? ' required' : '') + '><option value="">Choose…</option>' +
+    options.map(function (o) { return '<option' + (VALUES[name] === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>';
+}
+function area(name, ph) { return '<textarea id="' + name + '" name="' + name + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + '>' + esc(VALUES[name]) + '</textarea>'; }
+function chips(name, options, type) {
+  return '<div class="chips" role="group">' + options.map(function (o) {
+    var on = (VALUES[name] || '').split(' | ').indexOf(o) >= 0;
+    return '<label class="chip"><input type="' + (type || 'checkbox') + '" name="' + esc(name) + '" value="' + esc(o) + '"' + (on ? ' checked' : '') + '><span>' + esc(o) + '</span></label>';
+  }).join('') + '</div>';
+}
+function progress(step, of) {
+  return '<div class="progress"><div class="row-s">' + (step > 1 ? '<button type="button" class="link" id="back">← Back</button>' : '<span>Step 1 of ' + of + '</span>') +
+    '<span>' + (step > 1 ? 'Step ' + step + ' of ' + of : 'About 2 minutes') + '</span></div><div class="track"><div class="fill" style="width:' + Math.round(step / of * 100) + '%"></div></div></div>';
+}
+function keep(f) {
+  $all('input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea', f).forEach(function (i) { VALUES[i.name] = i.value; });
+  var groups = {};
+  $all('input[type=checkbox],input[type=radio]', f).forEach(function (i) { groups[i.name] = groups[i.name] || []; if (i.checked) groups[i.name].push(i.value); });
+  Object.keys(groups).forEach(function (k) { VALUES[k] = groups[k].join(' | '); });
+}
+function itsField() {
+  return field('its', 'ITS ID', '<input type="text" id="its" name="its" required inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" placeholder="8-digit ITS ID"' +
+    ' oninput="this.value=this.value.replace(/[^0-9]/g,\'\').slice(0,8);this.setCustomValidity(\'\')" value="' + esc(VALUES.its) + '">');
+}
+function missing(f) {
+  var bad = $all('[required]', f).filter(function (i) { return !String(i.value).trim(); });
+  if (bad.length) { bad[0].focus(); return true; }
+  var its = f.querySelector('input[name=its]');
+  if (its && !/^[0-9]{8}$/.test(its.value)) {
+    its.setCustomValidity('Please enter your 8-digit ITS ID.'); its.reportValidity(); its.focus(); return 'its';
+  }
+  return false;
+}
+function err(msg) { var o = $('#out'); o.innerHTML = '<p class="msg bad" role="alert">' + esc(msg) + '</p>'; o.scrollIntoView({ block: 'nearest' }); }
+function done(title, sub, extra) {
+  app.innerHTML = '<div class="stack" style="padding-top:28px"><div class="check" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>' +
+    '<div><h1>' + esc(title) + '</h1>' + (sub ? '<p class="lead">' + esc(sub) + '</p>' : '') + '</div>' + (extra || '') + '</div>';
+  window.scrollTo(0, 0);
+}
+function send(type, payload, btn, label) {
+  btn.disabled = true; btn.textContent = 'Sending…';
+  return run('submitForm', type, payload).then(function (res) {
+    if (!res.ok) { btn.disabled = false; btn.textContent = label; err(res.message); return null; }
+    return res;
+  }).catch(function (e) { btn.disabled = false; btn.textContent = label; err('Could not send: ' + (e && e.message || e) + '. Please try again.'); return null; });
+}
+function heroSpeakersHtml(s) {
+  var list = speakersOf(s);
+  if (!list.length) return '';
+  return '<div style="display:flex;flex-direction:column;gap:8px">' + list.map(function (sp) {
+    var meta = [sp.creds, String(sp.role || '').replace(/;\s*/g, ', ')].filter(Boolean).join(' · ');
+    return '<div><div style="font-weight:600">' + esc(sp.name) + (sp.part ? ' <span class="tag" style="margin-left:6px;vertical-align:middle">' + esc(sp.part) + '</span>' : '') + '</div>' +
+      (meta ? '<div class="sub">' + esc(meta) + '</div>' : '') + '</div>';
+  }).join('') + '</div>';
+}
+function sessionHero(s, extra) {
+  var areas = areaDisplay(s.track);
+  return '<section class="hero"><span class="tag">' + esc(eventLabel(s)) + (areas ? ' · ' + esc(areas) : '') + '</span><h1 style="font-size:1.45rem">' + esc(s.title) + '</h1>' +
+    heroSpeakersHtml(s) +
+    (s.collab ? '<div class="sub" style="font-weight:600">In collaboration with ' + esc(s.collab) + '</div>' : '') +
+    '<div class="sub" style="padding-top:10px;border-top:1px solid rgba(255,255,255,.22)">' + esc(prettyDate(s.date, true)) + ' · ' + esc(s.time) + ' IST · Zoom</div>' + (extra || '') + '</section>';
+}
+function activeLists() { return DATA && DATA.lists ? DATA.lists : null; }
 
-    function pageUrl(page, s) { return BASE_URL + '?page=' + page + (s ? '&s=' + encodeURIComponent(s) : ''); }
-    function field(id, label, input, optional) {
-      return '<div class="field"><label for="' + id + '">' + label + (optional ? ' <span class="opt">(optional)</span>' : '') + '</label>' + input + '</div>';
-    }
-    function text(name, opts) {
-      opts = opts || {};
-      return '<input type="' + (opts.type || 'text') + '" id="' + name + '" name="' + name + '"' + (opts.req ? ' required' : '') +
-        (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : '') + (opts.ac ? ' autocomplete="' + opts.ac + '"' : '') +
-        (opts.type === 'tel' ? ' inputmode="tel"' : '') + ' value="' + esc(VALUES[name]) + '">';
-    }
-    function select(name, options, req) {
-      return '<select id="' + name + '" name="' + name + '"' + (req ? ' required' : '') + '><option value="">Choose…</option>' +
-        options.map(function (o) { return '<option' + (VALUES[name] === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>';
-    }
-    function area(name, ph) { return '<textarea id="' + name + '" name="' + name + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + '>' + esc(VALUES[name]) + '</textarea>'; }
-    function chips(name, options, type) {
-      return '<div class="chips" role="group">' + options.map(function (o) {
-        var on = (VALUES[name] || '').split(' | ').indexOf(o) >= 0;
-        return '<label class="chip"><input type="' + (type || 'checkbox') + '" name="' + esc(name) + '" value="' + esc(o) + '"' + (on ? ' checked' : '') + '><span>' + esc(o) + '</span></label>';
-      }).join('') + '</div>';
-    }
-    function progress(step, of) {
-      return '<div class="progress"><div class="row-s">' + (step > 1 ? '<button type="button" class="link" id="back">← Back</button>' : '<span>Step 1 of ' + of + '</span>') +
-        '<span>' + (step > 1 ? 'Step ' + step + ' of ' + of : 'About 2 minutes') + '</span></div><div class="track"><div class="fill" style="width:' + Math.round(step / of * 100) + '%"></div></div></div>';
-    }
-    function keep(f) {
-      $all('input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea', f).forEach(function (i) { VALUES[i.name] = i.value; });
-      var groups = {};
-      $all('input[type=checkbox],input[type=radio]', f).forEach(function (i) { groups[i.name] = groups[i.name] || []; if (i.checked) groups[i.name].push(i.value); });
-      Object.keys(groups).forEach(function (k) { VALUES[k] = groups[k].join(' | '); });
-    }
-    function itsField() {
-      return field('its', 'ITS ID', '<input type="text" id="its" name="its" required inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" placeholder="8-digit ITS ID"' +
-        ' oninput="this.value=this.value.replace(/[^0-9]/g,\'\').slice(0,8);this.setCustomValidity(\'\')" value="' + esc(VALUES.its) + '">');
-    }
-    function missing(f) {
-      var bad = $all('[required]', f).filter(function (i) { return !String(i.value).trim(); });
-      if (bad.length) { bad[0].focus(); return true; }
-      var its = f.querySelector('input[name=its]');
-      if (its && !/^[0-9]{8}$/.test(its.value)) {
-        its.setCustomValidity('Please enter your 8-digit ITS ID.'); its.reportValidity(); its.focus(); return 'its';
-      }
-      return false;
-    }
-    function err(msg) { var o = $('#out'); o.innerHTML = '<p class="msg bad" role="alert">' + esc(msg) + '</p>'; o.scrollIntoView({ block: 'nearest' }); }
-    function done(title, sub, extra) {
-      app.innerHTML = '<div class="stack" style="padding-top:28px"><div class="check" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>' +
-        '<div><h1>' + esc(title) + '</h1>' + (sub ? '<p class="lead">' + esc(sub) + '</p>' : '') + '</div>' + (extra || '') + '</div>';
-      window.scrollTo(0, 0);
-    }
-    function send(type, payload, btn, label) {
-      btn.disabled = true; btn.textContent = 'Sending…';
-      return run('submitForm', type, payload).then(function (res) {
-        if (!res.ok) { btn.disabled = false; btn.textContent = label; err(res.message); return null; }
-        return res;
-      }).catch(function (e) { btn.disabled = false; btn.textContent = label; err('Could not send: ' + (e && e.message || e) + '. Please try again.'); return null; });
-    }
-    function sessionHero(s, extra) {
-      return '<section class="hero"><span class="tag">' + esc(eventLabel(s)) + '</span><h1 style="font-size:1.45rem">' + esc(s.title) + '</h1>' +
-        '<div><div style="font-weight:600">' + esc(s.speakerName) + '</div><div class="sub">' + esc([s.speakerCreds, s.speakerRole].filter(Boolean).join(' · ')) + '</div></div>' +
-        '<div class="sub" style="padding-top:10px;border-top:1px solid rgba(255,255,255,.22)">' + esc(prettyDate(s.date, true)) + ' · ' + esc(s.time) + ' IST · Zoom</div>' + (extra || '') + '</section>';
-    }
-
-    /* ------------------------------------------------------------ survey */
-    var PAGES = {};
-    PAGES.survey = function () {
-      if (STEP === 1) {
-        app.innerHTML = '<form id="f" class="stack" novalidate>' + progress(1, 2) +
-          '<div><h1>Help shape next term</h1><p class="lead">Your answers decide which sessions we run next.</p></div>' + HP +
-          field('name', 'Full name', text('name', { ac: 'name' }), true) +
-          itsField() +
-          field('whatsapp', 'WhatsApp number', text('whatsapp', { type: 'tel', ph: '+91 98765 43210', ac: 'tel' }), true) +
-          '<div class="grid2f">' + field('course', 'Course', select('course', COURSES, true)) + field('year', 'Year', select('year', YEARS, true)) + '</div>' +
-          field('college', 'College', text('college'), true) +
-          field('city', 'City', text('city', { req: true, ph: 'e.g. Mumbai' })) +
-          '<p class="hint" style="margin:0">Speakers never see your name.</p><div id="out"></div>' +
-          '<div class="stickybar"><button class="block" type="submit">Continue</button></div></form>';
-        $('#f').onsubmit = function (e) {
-          e.preventDefault(); keep(this);
-          var miss = missing(this); if (miss) return err(miss === 'its' ? 'Please enter your 8-digit ITS ID.' : 'Please choose your course and year, and add your city.');
-          STEP = 2; render();
-        };
-        return;
-      }
-      app.innerHTML = '<form id="f" class="stack" novalidate>' + progress(2, 2) +
-        '<div><h1>What do you want to learn?</h1><p class="lead">Pick up to 3 areas.</p></div>' + HP +
-        '<fieldset style="border:0;margin:0;padding:0"><legend class="counter" style="width:100%;display:flex"><span>Areas</span><b id="cnt">0 of 3 chosen</b></legend>' + optionCards('tracks', TRACKS, TRACK_INFO) + '</fieldset>' +
-        field('question', 'One question for a senior doctor', area('question', 'e.g. How do I choose between medicine and surgery?'), true) +
-        '<p class="hint" style="margin:-12px 0 0">Shared with speakers without your name.</p>' +
-        '<div><span class="lbl">Best days</span>' + chips('day', DAYS) + '</div>' +
-        field('timeSlot', 'Best time (IST)', select('timeSlot', SLOTS)) +
-        '<div id="out"></div><div class="stickybar"><button class="block" type="submit" id="go">Send my answers</button></div></form>';
-      var f = $('#f');
-      setChecked(f, 'tracks', (VALUES.tracks || '').split(' | '));
-      var limit = function () {
-        var on = $all('input[name=tracks]:checked', f).length;
-        $('#cnt').textContent = on + ' of 3 chosen';
-        $all('input[name=tracks]', f).forEach(function (i) { i.disabled = !i.checked && on >= 3; i.closest('.ocard').classList.toggle('off', i.disabled); });
-      };
-      f.addEventListener('change', limit); limit();
-      $('#back').onclick = function () { keep(f); STEP = 1; render(); };
-      f.onsubmit = function (e) {
-        e.preventDefault(); keep(f);
-        if (!VALUES.tracks) return err('Please pick at least one area.');
-        var p = Object.assign({}, VALUES, { website: f.website.value });
-        send('survey', p, $('#go'), 'Send my answers').then(function (res) {
-          if (!res) return;
-          done('Thank you, your answers are in', 'Here is what happens next.',
-            '<ol class="plain card stack" style="gap:16px">' +
-            step('Now', 'We read every answer and plan the term around what you asked for.', true) +
-            step('When the term is ready', 'The session calendar is posted in the WhatsApp group.') +
-            step('Before each session', 'Register in one tap and send your question in advance.') + '</ol>' +
-            '<a class="btn ghost block" href="' + esc(pageUrl('library')) + '">Watch past sessions</a>');
-        });
-      };
+/* ------------------------------------------------------------ survey */
+var PAGES = {};
+PAGES.survey = function () {
+  var lists = activeLists();
+  if (STEP === 1) {
+    app.innerHTML = '<form id="f" class="stack" novalidate>' + progress(1, 2) +
+      '<div><h1>Help shape next term</h1><p class="lead">Your answers decide which sessions we run next.</p></div>' + HP +
+      field('name', 'Full name', text('name', { ac: 'name' }), true) +
+      itsField() +
+      field('whatsapp', 'WhatsApp number', text('whatsapp', { type: 'tel', ph: '+91 98765 43210', ac: 'tel' }), true) +
+      '<div class="grid2f">' + field('course', 'Course', select('course', listNames(lists, 'courses', 'public'), true)) + field('year', 'Year', select('year', listNames(lists, 'years', 'public'), true)) + '</div>' +
+      field('college', 'College', text('college'), true) +
+      field('city', 'City', text('city', { req: true, ph: 'e.g. Mumbai' })) +
+      '<p class="hint" style="margin:0">Speakers never see your name.</p><div id="out"></div>' +
+      '<div class="stickybar"><button class="block" type="submit">Continue</button></div></form>';
+    $('#f').onsubmit = function (e) {
+      e.preventDefault(); keep(this);
+      var miss = missing(this); if (miss) return err(miss === 'its' ? 'Please enter your 8-digit ITS ID.' : 'Please choose your course and year, and add your city.');
+      STEP = 2; render();
     };
-    function step(a, b, on) {
-      return '<li style="display:flex;gap:14px"><span aria-hidden="true" style="width:10px;height:10px;margin-top:6px;border-radius:50%;flex-shrink:0;background:' + (on ? 'var(--teal)' : '#AEB9B5') + '"></span>' +
-        '<span><span class="k">' + esc(a) + '</span><br>' + esc(b) + '</span></li>';
-    }
+    return;
+  }
+  var areas = listNames(lists, 'areas', 'public'), areaInfo = listInfoMap(lists, 'areas');
+  app.innerHTML = '<form id="f" class="stack" novalidate>' + progress(2, 2) +
+    '<div><h1>What do you want to learn?</h1><p class="lead">Pick up to 3 areas.</p></div>' + HP +
+    '<fieldset style="border:0;margin:0;padding:0"><legend class="counter" style="width:100%;display:flex"><span>Areas</span><b id="cnt">0 of 3 chosen</b></legend>' + optionCards('tracks', areas, areaInfo) + '</fieldset>' +
+    field('question', 'One question for a senior doctor', area('question', 'e.g. How do I choose between medicine and surgery?'), true) +
+    '<p class="hint" style="margin:-12px 0 0">Shared with speakers without your name.</p>' +
+    '<div><span class="lbl">Best days</span>' + chips('day', DAYS) + '</div>' +
+    field('timeSlot', 'Best time (IST)', select('timeSlot', SLOTS)) +
+    '<div id="out"></div><div class="stickybar"><button class="block" type="submit" id="go">Send my answers</button></div></form>';
+  var f = $('#f');
+  setChecked(f, 'tracks', (VALUES.tracks || '').split(' | '));
+  var limit = function () {
+    var on = $all('input[name=tracks]:checked', f).length;
+    $('#cnt').textContent = on + ' of 3 chosen';
+    $all('input[name=tracks]', f).forEach(function (i) { i.disabled = !i.checked && on >= 3; i.closest('.ocard').classList.toggle('off', i.disabled); });
+  };
+  f.addEventListener('change', limit); limit();
+  $('#back').onclick = function () { keep(f); STEP = 1; render(); };
+  f.onsubmit = function (e) {
+    e.preventDefault(); keep(f);
+    if (!VALUES.tracks) return err('Please pick at least one area.');
+    var p = Object.assign({}, VALUES, { website: f.website.value });
+    send('survey', p, $('#go'), 'Send my answers').then(function (res) {
+      if (!res) return;
+      done('Thank you, your answers are in', 'Here is what happens next.',
+        '<ol class="plain card stack" style="gap:16px">' +
+        step('Now', 'We read every answer and plan the term around what you asked for.', true) +
+        step('When the term is ready', 'The session calendar is posted in the WhatsApp group.') +
+        step('Before each session', 'Register in one tap and send your question in advance.') + '</ol>' +
+        '<a class="btn ghost block" href="' + esc(pageUrl('library')) + '">Watch past sessions</a>');
+    });
+  };
+};
+function step(a, b, on) {
+  return '<li style="display:flex;gap:14px"><span aria-hidden="true" style="width:10px;height:10px;margin-top:6px;border-radius:50%;flex-shrink:0;background:' + (on ? 'var(--teal)' : '#AEB9B5') + '"></span>' +
+    '<span><span class="k">' + esc(a) + '</span><br>' + esc(b) + '</span></li>';
+}
 
-    /* ----------------------------------------------------------- speaker */
-    PAGES.speaker = function () {
-      if (STEP === 1) {
-        app.innerHTML = '<form id="f" class="stack" novalidate>' + progress(1, 2) +
-          '<div><h1>Speak to students</h1><p class="lead">Give one live online session on what you know best. We confirm your date on WhatsApp.</p></div>' + HP +
-          field('name', 'Name, as it should appear on the poster', text('name', { req: true, ph: 'Dr …' })) +
-          itsField() +
-          field('credentials', 'Qualifications', text('credentials', { req: true, ph: 'e.g. MBBS, MS, MCh' })) +
-          field('designation', 'Current role', text('designation', { req: true, ph: 'e.g. Consultant Cardiologist' })) +
-          '<div class="grid2f">' + field('institution', 'Hospital or institution', text('institution', { req: true })) + field('city', 'City, country', text('city', { req: true })) + '</div>' +
-          field('whatsapp', 'WhatsApp number', text('whatsapp', { type: 'tel', req: true, ph: '+91 98765 43210', ac: 'tel' })) +
-          field('email', 'Email', text('email', { type: 'email', ac: 'email' }), true) +
-          '<div id="out"></div><div class="stickybar"><button class="block" type="submit">Continue</button></div></form>';
-        $('#f').onsubmit = function (e) {
-          e.preventDefault(); keep(this);
-          var miss = missing(this); if (miss) return err(miss === 'its' ? 'Please enter your 8-digit ITS ID.' : 'Please fill in the fields above; only email is optional.');
-          STEP = 2; render();
-        };
-        return;
-      }
-      app.innerHTML = '<form id="f" class="stack" novalidate>' + progress(2, 2) + '<h1>Your session</h1>' + HP +
-        '<fieldset style="border:0;margin:0;padding:0"><legend class="lbl" style="margin-bottom:8px">Which areas could you take? <span class="opt">Select all that apply</span></legend>' + optionCards('tracks', TRACKS, TRACK_INFO) + '</fieldset>' +
-        field('topicTitle', 'Proposed title', text('topicTitle'), true) +
-        field('takeaways', '1–2 things students will be able to do afterwards', area('takeaways', 'e.g. Read a basic ECG in 6 steps')) +
-        '<div><span class="lbl">Format</span>' + chips('format', ['Interactive case walkthrough', 'Short talk + Q&A', 'Fireside chat', 'Panel'], 'radio') + '</div>' +
-        '<div><span class="lbl">Length</span>' + chips('duration', ['45 minutes', '60 minutes', '75 minutes'], 'radio') + '</div>' +
-        field('preferredDays', 'When suits you?', text('preferredDays', { ph: 'e.g. Fridays in January' })) +
-        '<div><span class="lbl">Will you share slides afterwards?</span>' + chips('resources', ['Yes', 'Maybe', 'No'], 'radio') + '</div>' +
-        '<div><span class="lbl">May we record it for registered students?</span>' + chips('recordingConsent', ['Yes', 'No'], 'radio') + '</div>' +
-        '<p class="note">Once your date is confirmed, you’ll get a private page to add your bio and photo and read students’ questions.</p>' +
-        '<div id="out"></div><div class="stickybar"><button class="block" type="submit" id="go">Send</button></div></form>';
-      var f = $('#f');
-      setChecked(f, 'tracks', (VALUES.tracks || '').split(' | '));
-      $('#back').onclick = function () { keep(f); STEP = 1; render(); };
-      f.onsubmit = function (e) {
-        e.preventDefault(); keep(f);
-        if (!VALUES.tracks) return err('Please choose at least one area.');
-        if (!String(VALUES.takeaways || '').trim()) { $('#takeaways').focus(); return err('Please add one or two things students will be able to do afterwards.'); }
-        var p = Object.assign({}, VALUES, { website: f.website.value });
-        send('speaker', p, $('#go'), 'Send').then(function (res) {
-          if (!res) return;
-          done('Thank you, Dr ' + String(VALUES.name || '').replace(/^dr\.?\s*/i, ''), 'We will confirm your date on WhatsApp. After that you get a private page with the Zoom link, who is coming and students’ questions.');
-        });
-      };
+/* ----------------------------------------------------------- speaker */
+PAGES.speaker = function () {
+  var lists = activeLists();
+  if (STEP === 1) {
+    app.innerHTML = '<form id="f" class="stack" novalidate>' + progress(1, 2) +
+      '<div><h1>Speak to students</h1><p class="lead">Give one live online session on what you know best. We confirm your date on WhatsApp.</p></div>' + HP +
+      field('name', 'Name, as it should appear on the poster', text('name', { req: true, ph: 'Dr …' })) +
+      itsField() +
+      field('credentials', 'Qualifications', text('credentials', { req: true, ph: 'e.g. MBBS, MS, MCh' })) +
+      field('designation', 'Current role', text('designation', { req: true, ph: 'e.g. Consultant Cardiologist' })) +
+      '<div class="grid2f">' + field('institution', 'Hospital or institution', text('institution', { req: true })) + field('city', 'City, country', text('city', { req: true })) + '</div>' +
+      field('whatsapp', 'WhatsApp number', text('whatsapp', { type: 'tel', req: true, ph: '+91 98765 43210', ac: 'tel' })) +
+      field('email', 'Email', text('email', { type: 'email', ac: 'email' }), true) +
+      '<div id="out"></div><div class="stickybar"><button class="block" type="submit">Continue</button></div></form>';
+    $('#f').onsubmit = function (e) {
+      e.preventDefault(); keep(this);
+      var miss = missing(this); if (miss) return err(miss === 'its' ? 'Please enter your 8-digit ITS ID.' : 'Please fill in the fields above; only email is optional.');
+      STEP = 2; render();
     };
+    return;
+  }
+  var areas = listNames(lists, 'areas', 'public'), areaInfo = listInfoMap(lists, 'areas');
+  var formats = listNames(lists, 'formats', 'public'), formatInfo = listInfoMap(lists, 'formats');
+  app.innerHTML = '<form id="f" class="stack" novalidate>' + progress(2, 2) + '<h1>Your session</h1>' + HP +
+    '<fieldset style="border:0;margin:0;padding:0"><legend class="lbl" style="margin-bottom:8px">Which areas could you take? <span class="opt">Select all that apply</span></legend>' + optionCards('tracks', areas, areaInfo) + '</fieldset>' +
+    field('topicTitle', 'Proposed title', text('topicTitle'), true) +
+    field('takeaways', '1–2 things students will be able to do afterwards', area('takeaways', 'e.g. Read a basic ECG in 6 steps')) +
+    '<fieldset style="border:0;margin:0;padding:0"><legend class="lbl" style="margin-bottom:8px">Preferred format <span class="opt">(optional)</span></legend>' + optionCards('format', formats, formatInfo, 'radio', true) + '</fieldset>' +
+    '<div><span class="lbl">Length</span>' + chips('duration', ['45 minutes', '60 minutes', '75 minutes'], 'radio') + '</div>' +
+    field('preferredDays', 'When suits you?', text('preferredDays', { ph: 'e.g. Fridays in January' })) +
+    '<div><span class="lbl">Will you share slides afterwards?</span>' + chips('resources', ['Yes', 'Maybe', 'No'], 'radio') + '</div>' +
+    '<div><span class="lbl">May we record it for registered students?</span>' + chips('recordingConsent', ['Yes', 'No'], 'radio') + '</div>' +
+    '<p class="note">Once your date is confirmed, you’ll get a private page to add your bio and photo and read students’ questions.</p>' +
+    '<div id="out"></div><div class="stickybar"><button class="block" type="submit" id="go">Send</button></div></form>';
+  var f = $('#f');
+  setChecked(f, 'tracks', (VALUES.tracks || '').split(' | '));
+  setChecked(f, 'format', VALUES.format ? [VALUES.format] : []);
+  $('#back').onclick = function () { keep(f); STEP = 1; render(); };
+  f.onsubmit = function (e) {
+    e.preventDefault(); keep(f);
+    if (!VALUES.tracks) return err('Please choose at least one area.');
+    if (!String(VALUES.takeaways || '').trim()) { $('#takeaways').focus(); return err('Please add one or two things students will be able to do afterwards.'); }
+    var p = Object.assign({}, VALUES, { website: f.website.value });
+    send('speaker', p, $('#go'), 'Send').then(function (res) {
+      if (!res) return;
+      done('Thank you, Dr ' + String(VALUES.name || '').replace(/^dr\.?\s*/i, ''), 'We will confirm your date on WhatsApp. After that you get a private page with the Zoom link, who is coming and students’ questions.');
+    });
+  };
+};
 
-    /* ---------------------------------------------------------- register */
-    PAGES.register = function () {
-      var s = DATA.session;
-      if (!s.open) {
-        app.innerHTML = '<div class="stack">' + sessionHero(s) + '<p class="msg bad">Registration for this session is closed.</p><a class="btn ghost block" href="' + esc(pageUrl('library')) + '">Watch past sessions</a></div>';
-        return;
-      }
-      app.innerHTML = '<form id="f" class="stack" novalidate>' + sessionHero(s) +
-        '<div><h2 style="font-size:1.25rem">Save your seat</h2><p class="hint" style="margin:0">The Zoom link comes to your WhatsApp on the day.</p></div>' + HP +
-        field('name', 'Full name', text('name', { req: true, ac: 'name' })) +
-        itsField() +
-        field('whatsapp', 'WhatsApp number', text('whatsapp', { type: 'tel', req: true, ph: '+91 98765 43210', ac: 'tel' })) +
-        '<div class="grid2f">' + field('course', 'Course', select('course', COURSES)) + field('year', 'Year', select('year', YEARS)) + '</div>' +
-        field('question', 'Your question for the speaker', area('question'), true) +
-        '<p class="hint" style="margin:-12px 0 0">Shared with the speaker without your name.</p>' +
-        '<div id="out"></div><div class="stickybar"><button class="block" type="submit" id="go">Register</button></div></form>';
-      var f = $('#f');
-      f.onsubmit = function (e) {
-        e.preventDefault(); keep(f);
-        var miss = missing(f); if (miss) return err(miss === 'its' ? 'Please enter your 8-digit ITS ID.' : 'Please add your name and WhatsApp number.');
-        var p = Object.assign({}, VALUES, { sessionId: s.id, website: f.website.value });
-        send('register', p, $('#go'), 'Register').then(function (res) {
-          if (!res) return;
-          var cal = calendarLink(s, 'Zoom link: shared in the WhatsApp group on the day.\nRegistration: ' + pageUrl('register', s.id));
-          done('You’re registered', s.title + (s.speakerName ? ' with ' + s.speakerName : ''),
-            '<div class="card"><div style="font-weight:700;font-size:1.05rem">' + esc(prettyDate(s.date, true)) + '</div><div class="muted">' + esc(s.time) + ' IST · on Zoom</div>' +
-            '<p class="hint" style="margin:8px 0 0">The Zoom link comes to your WhatsApp on the day.</p></div>' +
-            (VALUES.question ? '<p class="lead">Your question has been passed to the speaker, without your name.</p>' : '') +
-            '<div class="stack" style="gap:10px">' + (cal ? '<a class="btn block" target="_blank" rel="noopener" href="' + esc(cal) + '">Add to calendar</a>' : '') +
-            '<a class="btn ghost block" href="' + esc(pageUrl('library')) + '">Watch past sessions</a></div>');
-        });
-      };
-    };
+/* ---------------------------------------------------------- register */
+PAGES.register = function () {
+  var s = DATA.session, lists = activeLists();
+  if (!s.open) {
+    app.innerHTML = '<div class="stack">' + sessionHero(s) + '<p class="msg bad">Registration for this session is closed.</p><a class="btn ghost block" href="' + esc(pageUrl('library')) + '">Watch past sessions</a></div>';
+    return;
+  }
+  app.innerHTML = '<form id="f" class="stack" novalidate>' + sessionHero(s) +
+    '<div><h2 style="font-size:1.25rem">Save your seat</h2><p class="hint" style="margin:0">The Zoom link comes to your WhatsApp on the day.</p></div>' + HP +
+    field('name', 'Full name', text('name', { req: true, ac: 'name' })) +
+    itsField() +
+    field('whatsapp', 'WhatsApp number', text('whatsapp', { type: 'tel', req: true, ph: '+91 98765 43210', ac: 'tel' })) +
+    '<div class="grid2f">' + field('course', 'Course', select('course', listNames(lists, 'courses', 'public'))) + field('year', 'Year', select('year', listNames(lists, 'years', 'public'))) + '</div>' +
+    field('question', 'Your question for the speaker', area('question'), true) +
+    '<p class="hint" style="margin:-12px 0 0">Shared with the speaker without your name.</p>' +
+    '<div id="out"></div><div class="stickybar"><button class="block" type="submit" id="go">Register</button></div></form>';
+  var f = $('#f');
+  f.onsubmit = function (e) {
+    e.preventDefault(); keep(f);
+    var miss = missing(f); if (miss) return err(miss === 'its' ? 'Please enter your 8-digit ITS ID.' : 'Please add your name and WhatsApp number.');
+    var p = Object.assign({}, VALUES, { sessionId: s.id, website: f.website.value });
+    send('register', p, $('#go'), 'Register').then(function (res) {
+      if (!res) return;
+      var who = speakerNamesText(s);
+      var cal = calendarLink(s, (who ? 'Speakers: ' + who + '\n' : '') + (s.collab ? 'In collaboration with ' + s.collab + '\n' : '') + 'Zoom link: shared in the WhatsApp group on the day.\nRegistration: ' + pageUrl('register', s.id));
+      done('You’re registered', s.title + (who ? ' with ' + who : ''),
+        '<div class="card"><div style="font-weight:700;font-size:1.05rem">' + esc(prettyDate(s.date, true)) + '</div><div class="muted">' + esc(s.time) + ' IST · on Zoom</div>' +
+        '<p class="hint" style="margin:8px 0 0">The Zoom link comes to your WhatsApp on the day.</p></div>' +
+        (VALUES.question ? '<p class="lead">Your question has been passed to the speaker, without your name.</p>' : '') +
+        '<div class="stack" style="gap:10px">' + (cal ? '<a class="btn block" target="_blank" rel="noopener" href="' + esc(cal) + '">Add to calendar</a>' : '') +
+        '<a class="btn ghost block" href="' + esc(pageUrl('library')) + '">Watch past sessions</a></div>');
+    });
+  };
+};
 
-    /* ---------------------------------------------------------- feedback */
-    PAGES.feedback = function () {
-      var s = DATA.session;
-      if (!s.open) { app.innerHTML = '<div class="stack">' + sessionHero(s) + '<p class="msg bad">Feedback for this session is closed.</p></div>'; return; }
-      app.innerHTML = '<form id="f" class="stack" novalidate><div><p class="hint" style="margin:0 0 4px">' + esc(eventLabel(s)) + ' · ' + esc(s.title) + '</p><h1>How useful was it?</h1></div>' + HP +
-        '<fieldset style="border:0;margin:0;padding:0"><legend class="lbl">Your rating</legend><div class="rate">' +
-        [1, 2, 3, 4, 5].map(function (n) { return '<label><input type="radio" name="rating" value="' + n + '"><span>' + n + '</span></label>'; }).join('') +
-        '</div><div class="row-s" style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-top:6px"><span>Not useful</span><span>Excellent</span></div></fieldset>' +
-        itsField() +
-        field('action', 'One thing you will do differently', area('action', 'e.g. Check the axis before reading any ECG'), true) +
-        field('nextTopic', 'What should we cover next?', text('nextTopic')) +
-        field('comment', 'Anything else?', text('comment'), true) +
-        '<div id="out"></div><div class="stickybar"><button class="block" type="submit" id="go">Send feedback</button></div></form>';
-      var f = $('#f');
-      f.onsubmit = function (e) {
-        e.preventDefault(); keep(f);
-        if (!VALUES.rating) return err('Please choose a rating from 1 to 5.');
-        var miss = missing(f); if (miss) return err(miss === 'its' ? 'Please enter your 8-digit ITS ID.' : 'Please enter your 8-digit ITS ID.');
-        var p = Object.assign({}, VALUES, { sessionId: s.id, website: f.website.value });
-        send('feedback', p, $('#go'), 'Send feedback').then(function (res) {
-          if (res) done('Thank you for your feedback', 'It decides what we cover next.', '<a class="btn ghost block" href="' + esc(pageUrl('library')) + '">Watch past sessions</a>');
-        });
-      };
-    };
+/* ---------------------------------------------------------- feedback */
+PAGES.feedback = function () {
+  var s = DATA.session;
+  if (!s.open) { app.innerHTML = '<div class="stack">' + sessionHero(s) + '<p class="msg bad">Feedback for this session is closed.</p></div>'; return; }
+  app.innerHTML = '<form id="f" class="stack" novalidate><div><p class="hint" style="margin:0 0 4px">' + esc(eventLabel(s)) + ' · ' + esc(s.title) + '</p><h1>How useful was it?</h1></div>' + HP +
+    '<fieldset style="border:0;margin:0;padding:0"><legend class="lbl">Your rating</legend><div class="rate">' +
+    [1, 2, 3, 4, 5].map(function (n) { return '<label><input type="radio" name="rating" value="' + n + '"><span>' + n + '</span></label>'; }).join('') +
+    '</div><div class="row-s" style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-top:6px"><span>Not useful</span><span>Excellent</span></div></fieldset>' +
+    itsField() +
+    field('action', 'One thing you will do differently', area('action', 'e.g. Check the axis before reading any ECG'), true) +
+    field('nextTopic', 'What should we cover next?', text('nextTopic')) +
+    field('comment', 'Anything else?', text('comment'), true) +
+    '<div id="out"></div><div class="stickybar"><button class="block" type="submit" id="go">Send feedback</button></div></form>';
+  var f = $('#f');
+  f.onsubmit = function (e) {
+    e.preventDefault(); keep(f);
+    if (!VALUES.rating) return err('Please choose a rating from 1 to 5.');
+    var miss = missing(f); if (miss) return err(miss === 'its' ? 'Please enter your 8-digit ITS ID.' : 'Please enter your 8-digit ITS ID.');
+    var p = Object.assign({}, VALUES, { sessionId: s.id, website: f.website.value });
+    send('feedback', p, $('#go'), 'Send feedback').then(function (res) {
+      if (res) done('Thank you for your feedback', 'It decides what we cover next.', '<a class="btn ghost block" href="' + esc(pageUrl('library')) + '">Watch past sessions</a>');
+    });
+  };
+};
 
-    /* ------------------------------------------- speaker's private page */
-    PAGES.brief = function () {
-      var d = DATA, s = d.session;
-      var mins = parseInt(s.duration, 10) || 60;
-      var cal = calendarLink(s, (s.zoomLink ? 'Zoom: ' + s.zoomLink + '\n' : '') + 'Your speaker page: ' + location.href, mins);
-      var maxY = d.years.length ? d.years[0][1] : 1;
-      var qs = d.questions, showAll = PAGES.brief.all;
-      app.innerHTML = '<div class="stack">' +
-        '<div><p class="hint" style="margin:0 0 4px">Your speaker page · private to you</p><h1>Thank you, ' + esc(s.speakerName || 'for speaking') + '</h1>' +
-        '<p class="lead">Everything for your session is on this page. It updates as students register.</p></div>' +
-        '<section class="hero"><span class="tag">' + esc(eventLabel(s)) + '</span><h2 style="font-size:1.25rem">' + esc(s.title) + '</h2>' +
-        '<div class="sub">' + esc(prettyDate(s.date, true)) + ' · ' + esc(s.time) + ' IST · ' + mins + ' min</div>' +
-        '<div class="actions" style="padding-top:6px">' + (s.zoomLink ? '<a class="btn small" target="_blank" rel="noopener" href="' + esc(s.zoomLink) + '">Join on Zoom</a>' : '<span class="sub">The Zoom link appears here once it is set.</span>') +
-        (cal ? '<a class="btn small ghost" target="_blank" rel="noopener" href="' + esc(cal) + '">Add to calendar</a>' : '') + '</div></section>' +
-        '<section class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Who’s coming</h2><b>' + d.regCount + ' registered</b></div>' +
-        (d.years.length ? '<ul class="plain stack" style="gap:10px;margin-top:10px">' + d.years.map(function (y) {
-          return '<li class="barline"><span style="width:110px">' + esc(y[0]) + '</span><span class="t"><i style="width:' + Math.round(y[1] / maxY * 100) + '%"></i></span><b>' + y[1] + '</b></li>';
-        }).join('') + '</ul>' : '<p class="hint" style="margin:6px 0 0">Registrations open about a week before the session.</p>') +
-        (d.courses.length ? '<p class="hint" style="margin:12px 0 0">Courses: ' + esc(d.courses.slice(0, 5).map(function (c) { return c[0] + ' ' + c[1]; }).join(', ')) + '</p>' : '') + '</section>' +
-        '<section class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Student questions</h2><b>' + qs.length + '</b></div>' +
-        '<p class="hint" style="margin:0 0 4px">Sent in advance, without names. Repeats are grouped.</p>' +
-        (qs.length ? '<ul class="plain rows">' + (showAll ? qs : qs.slice(0, 8)).map(function (q) {
-          return '<li style="display:flex;gap:12px"><span style="flex:1">' + esc(q.text) + (q.pick ? '<span style="display:block;margin-top:4px;font-size:.78rem;font-weight:600;color:var(--teal)">Highlighted by the organiser</span>' : '') + '</span>' +
-            (q.count > 1 ? '<span class="hint" style="white-space:nowrap">×' + q.count + '</span>' : '') + '</li>';
-        }).join('') + '</ul>' + (qs.length > 8 && !showAll ? '<button class="link" id="allq">See all ' + qs.length + ' questions</button>' : '') : '<p class="hint" style="margin:0">No questions yet. They appear here as students register.</p>') + '</section>' +
-        '<form id="f" class="card stack" novalidate><div><h2>For your poster</h2><p class="hint" style="margin:0">' + (d.hasPhoto ? 'We have your photo. Upload a new one to replace it.' : 'Please add a clear head-and-shoulders photo.') + '</p></div>' +
-        '<div class="actions"><label class="btn ghost" style="margin:0">' + (d.hasPhoto ? 'Replace photo' : 'Upload a photo') + '<input type="file" id="photo" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></label><span class="hint" id="pname"></span></div>' +
-        field('bio', 'Short bio <span class="opt">(2–3 lines)</span>', '<textarea id="bio" name="bio">' + esc(d.bio) + '</textarea>') +
-        field('slidesUrl', 'Slides or resources link <span class="opt">(optional, after the session)</span>', '<input type="url" id="slidesUrl" name="slidesUrl" placeholder="https://" value="' + esc(s.slidesUrl) + '">') +
-        '<div id="out"></div><button class="block" type="submit" id="go">Save</button></form></div>';
-      if ($('#allq')) $('#allq').onclick = function () { PAGES.brief.all = true; render(); };
-      $('#photo').onchange = function () { $('#pname').textContent = this.files[0] ? this.files[0].name : ''; };
-      $('#f').onsubmit = function (e) {
-        e.preventDefault();
-        var btn = $('#go');
-        readImage($('#photo').files[0], 1200).then(function (p) {
-          var payload = { sessionId: s.id, token: TOKEN, bio: $('#bio').value, slidesUrl: $('#slidesUrl').value.trim() };
-          if (p) payload.photo = { name: p.name, mime: p.mime, b64: p.b64 };
-          return send('brief', payload, btn, 'Save');
-        }).then(function (res) {
-          if (!res) return;
-          btn.disabled = false; btn.textContent = 'Save';
-          $('#out').innerHTML = '<p class="msg ok" role="status">Saved. Shukran!</p>';
-          if ($('#photo').files[0]) { d.hasPhoto = true; }
-        }).catch(function (e2) { btn.disabled = false; btn.textContent = 'Save'; err(e2.message || e2); });
-      };
-    };
+/* ------------------------------------------- speaker's private page */
+PAGES.brief = function () {
+  var d = DATA, s = d.session;
+  var mins = parseInt(s.duration, 10) || 60;
+  var cal = calendarLink(s, (s.zoomLink ? 'Zoom: ' + s.zoomLink + '\n' : '') + 'Your speaker page: ' + location.href, mins);
+  var maxY = d.years.length ? d.years[0][1] : 1;
+  var qs = d.questions, showAll = PAGES.brief.all;
+  var areas = areaDisplay(s.track), allSp = speakersOf(s);
+  var lineup = allSp.length > 1 ? allSp.map(function (sp) { return sp.name + (sp.part ? ' (' + sp.part + ')' : ''); }).join(' · ') : '';
+  app.innerHTML = '<div class="stack">' +
+    '<div><p class="hint" style="margin:0 0 4px">Your speaker page · private to you</p><h1>Thank you, ' + esc(s.speakerName || 'for speaking') + '</h1>' +
+    '<p class="lead">Everything for your session is on this page. It updates as students register.</p></div>' +
+    '<section class="hero"><span class="tag">' + esc(eventLabel(s)) + (areas ? ' · ' + esc(areas) : '') + '</span><h2 style="font-size:1.25rem">' + esc(s.title) + '</h2>' +
+    (lineup ? '<div class="sub">' + esc(lineup) + '</div>' : '') +
+    (s.collab ? '<div class="sub" style="font-weight:600">In collaboration with ' + esc(s.collab) + '</div>' : '') +
+    '<div class="sub">' + esc(prettyDate(s.date, true)) + ' · ' + esc(s.time) + ' IST · ' + mins + ' min</div>' +
+    '<div class="actions" style="padding-top:6px">' + (s.zoomLink ? '<a class="btn small" target="_blank" rel="noopener" href="' + esc(s.zoomLink) + '">Join on Zoom</a>' : '<span class="sub">The Zoom link appears here once it is set.</span>') +
+    (cal ? '<a class="btn small ghost" target="_blank" rel="noopener" href="' + esc(cal) + '">Add to calendar</a>' : '') + '</div></section>' +
+    '<section class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Who’s coming</h2><b>' + d.regCount + ' registered</b></div>' +
+    (d.years.length ? '<ul class="plain stack" style="gap:10px;margin-top:10px">' + d.years.map(function (y) {
+      return '<li class="barline"><span style="width:110px">' + esc(y[0]) + '</span><span class="t"><i style="width:' + Math.round(y[1] / maxY * 100) + '%"></i></span><b>' + y[1] + '</b></li>';
+    }).join('') + '</ul>' : '<p class="hint" style="margin:6px 0 0">Registrations open about a week before the session.</p>') +
+    (d.courses.length ? '<p class="hint" style="margin:12px 0 0">Courses: ' + esc(d.courses.slice(0, 5).map(function (c) { return c[0] + ' ' + c[1]; }).join(', ')) + '</p>' : '') + '</section>' +
+    '<section class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Student questions</h2><b>' + qs.length + '</b></div>' +
+    '<p class="hint" style="margin:0 0 4px">Sent in advance, without names. Repeats are grouped.</p>' +
+    (qs.length ? '<ul class="plain rows">' + (showAll ? qs : qs.slice(0, 8)).map(function (q) {
+      return '<li style="display:flex;gap:12px"><span style="flex:1">' + esc(q.text) + (q.pick ? '<span style="display:block;margin-top:4px;font-size:.78rem;font-weight:600;color:var(--teal)">Highlighted by the organiser</span>' : '') + '</span>' +
+        (q.count > 1 ? '<span class="hint" style="white-space:nowrap">×' + q.count + '</span>' : '') + '</li>';
+    }).join('') + '</ul>' + (qs.length > 8 && !showAll ? '<button class="link" id="allq">See all ' + qs.length + ' questions</button>' : '') : '<p class="hint" style="margin:0">No questions yet. They appear here as students register.</p>') + '</section>' +
+    '<form id="f" class="card stack" novalidate><div><h2>For your poster</h2><p class="hint" style="margin:0">' + (d.hasPhoto ? 'We have your photo. Upload a new one to replace it.' : 'Please add a clear head-and-shoulders photo.') + '</p></div>' +
+    '<div class="actions"><label class="btn ghost" style="margin:0">' + (d.hasPhoto ? 'Replace photo' : 'Upload a photo') + '<input type="file" id="photo" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></label><span class="hint" id="pname"></span></div>' +
+    field('bio', 'Short bio <span class="opt">(2–3 lines)</span>', '<textarea id="bio" name="bio">' + esc(d.bio) + '</textarea>') +
+    field('slidesUrl', 'Slides or resources link <span class="opt">(optional, after the session)</span>', '<input type="url" id="slidesUrl" name="slidesUrl" placeholder="https://" value="' + esc(s.slidesUrl) + '">') +
+    '<div id="out"></div><button class="block" type="submit" id="go">Save</button></form></div>';
+  if ($('#allq')) $('#allq').onclick = function () { PAGES.brief.all = true; render(); };
+  $('#photo').onchange = function () { $('#pname').textContent = this.files[0] ? this.files[0].name : ''; };
+  $('#f').onsubmit = function (e) {
+    e.preventDefault();
+    var btn = $('#go');
+    readImage($('#photo').files[0], 1200).then(function (p) {
+      var payload = { sessionId: s.id, token: TOKEN, bio: $('#bio').value, slidesUrl: $('#slidesUrl').value.trim() };
+      if (p) payload.photo = { name: p.name, mime: p.mime, b64: p.b64 };
+      return send('brief', payload, btn, 'Save');
+    }).then(function (res) {
+      if (!res) return;
+      btn.disabled = false; btn.textContent = 'Save';
+      $('#out').innerHTML = '<p class="msg ok" role="status">Saved. Shukran!</p>';
+      if ($('#photo').files[0]) { d.hasPhoto = true; }
+    }).catch(function (e2) { btn.disabled = false; btn.textContent = 'Save'; err(e2.message || e2); });
+  };
+};
 
-    /* ------------------------------------------------------ past sessions */
-    PAGES.library = function () {
-      var list = DATA.sessions, f = PAGES.library.filter || 'All', shown = PAGES.library.shown || 10;
-      var counts = {};
-      list.forEach(function (s) { var t = trackName(s.track); if (t) counts[t] = (counts[t] || 0) + 1; });
-      var tracks = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 6);
-      var rows = list.filter(function (s) { return f === 'All' || trackName(s.track) === f; });
-      app.innerHTML = '<div class="stack"><div><h1>Past sessions</h1><p class="lead">Recordings and slides, where the speaker agreed to share them.</p></div>' +
-        '<div class="chips" role="group" aria-label="Filter by area">' + ['All'].concat(tracks).map(function (t) {
-          return '<label class="chip"><input type="radio" name="flt" value="' + esc(t) + '"' + (t === f ? ' checked' : '') + '><span>' + esc(t) + '</span></label>';
-        }).join('') + '</div>' +
-        (rows.length ? '<ul class="plain stack" style="gap:12px">' + rows.slice(0, shown).map(function (s) {
-          var links = (s.recordingUrl ? '<a class="btn small" target="_blank" rel="noopener" href="' + esc(s.recordingUrl) + '">Watch recording</a>' : '') +
-            (s.slidesUrl ? '<a class="btn small ghost" target="_blank" rel="noopener" href="' + esc(s.slidesUrl) + '">Slides</a>' : '');
-          return '<li class="card" style="display:flex;flex-direction:column;gap:8px"><span class="k">' + esc(eventLabel(s)) + ' · ' + esc(prettyDate(s.date, false)) + '</span>' +
-            '<b style="font-size:1.05rem;line-height:1.3">' + esc(s.title) + '</b><span class="muted" style="font-size:.9rem">' + esc([s.speakerName, s.speakerCreds].filter(Boolean).join(' · ')) + '</span>' +
-            (links ? '<div class="actions">' + links + '</div>' : '') + '</li>';
-        }).join('') + '</ul>' : '<p class="muted">No sessions in this area yet.</p>') +
-        (rows.length > shown ? '<button class="ghost" id="more">Show older sessions</button>' : '') + '</div>';
-      $all('input[name=flt]').forEach(function (i) { i.onchange = function () { PAGES.library.filter = i.value; PAGES.library.shown = 10; render(); }; });
-      if ($('#more')) $('#more').onclick = function () { PAGES.library.shown = shown + 10; render(); };
-    };
+/* ------------------------------------------------------ past sessions */
+PAGES.library = function () {
+  var list = DATA.sessions, f = PAGES.library.filter || 'All', shown = PAGES.library.shown || 10;
+  var counts = {};
+  list.forEach(function (s) {
+    splitAreas(s.track).forEach(function (t) { var n = trackName(t); if (n) counts[n] = (counts[n] || 0) + 1; });
+  });
+  var tracks = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 6);
+  var rows = list.filter(function (s) { return f === 'All' || splitAreas(s.track).map(trackName).indexOf(f) >= 0; });
+  app.innerHTML = '<div class="stack"><div><h1>Past sessions</h1><p class="lead">Recordings and slides, where the speaker agreed to share them.</p></div>' +
+    '<div class="chips" role="group" aria-label="Filter by area">' + ['All'].concat(tracks).map(function (t) {
+      return '<label class="chip"><input type="radio" name="flt" value="' + esc(t) + '"' + (t === f ? ' checked' : '') + '><span>' + esc(t) + '</span></label>';
+    }).join('') + '</div>' +
+    (rows.length ? '<ul class="plain stack" style="gap:12px">' + rows.slice(0, shown).map(function (s) {
+      var links = (s.recordingUrl ? '<a class="btn small" target="_blank" rel="noopener" href="' + esc(s.recordingUrl) + '">Watch recording</a>' : '') +
+        (s.slidesUrl ? '<a class="btn small ghost" target="_blank" rel="noopener" href="' + esc(s.slidesUrl) + '">Slides</a>' : '');
+      var areas = areaDisplay(s.track);
+      var spLine = speakersOf(s).map(function (sp) { return [sp.name + (sp.part ? ' (' + sp.part + ')' : ''), sp.creds].filter(Boolean).join(' · '); }).join(' | ');
+      return '<li class="card" style="display:flex;flex-direction:column;gap:8px"><span class="k">' + esc(eventLabel(s)) + (areas ? ' · ' + esc(areas) : '') + ' · ' + esc(prettyDate(s.date, false)) + '</span>' +
+        '<b style="font-size:1.05rem;line-height:1.3">' + esc(s.title) + '</b><span class="muted" style="font-size:.9rem">' + esc(spLine) + '</span>' +
+        (s.collab ? '<span class="hint">In collaboration with ' + esc(s.collab) + '</span>' : '') +
+        (links ? '<div class="actions">' + links + '</div>' : '') + '</li>';
+    }).join('') + '</ul>' : '<p class="muted">No sessions in this area yet.</p>') +
+    (rows.length > shown ? '<button class="ghost" id="more">Show older sessions</button>' : '') + '</div>';
+  $all('input[name=flt]').forEach(function (i) { i.onchange = function () { PAGES.library.filter = i.value; PAGES.library.shown = 10; render(); }; });
+  if ($('#more')) $('#more').onclick = function () { PAGES.library.shown = shown + 10; render(); };
+};
 
-    PAGES.home = function () {
-      var open = (DATA && DATA.open) || [];
-      var top = document.querySelector('header.top'); if (top) top.style.display = 'none';
-      function link(href, title, sub, ghost) {
-        return '<a class="btn block' + (ghost ? ' ghost' : '') + '" href="' + esc(href) + '" style="height:auto;min-height:60px;padding:10px 16px;flex-direction:column;gap:2px;white-space:normal;text-align:center">' +
-          '<span>' + esc(title) + '</span>' + (sub ? '<small style="font-weight:400;opacity:.85;font-size:.8rem">' + esc(sub) + '</small>' : '') + '</a>';
-      }
-      var live = open.map(function (s) {
-        var when = [prettyDate(s.date, true), s.time].filter(Boolean).join(' · ');
-        return (s.reg ? link(pageUrl('register', s.id), 'Register: ' + eventLabel(s), [s.title, when].filter(Boolean).join(' · ')) : '') +
-          (s.fb ? link(pageUrl('feedback', s.id), 'Feedback: ' + eventLabel(s), s.title, true) : '');
-      }).join('');
-      app.innerHTML = '<div class="stack" style="gap:14px">' +
-        '<div class="hero"><span class="tag">Umoor Sehhat</span><h1 style="font-size:1.45rem;line-height:1.25">Medical and Allied Health Students Programme</h1>' +
-        '<span class="sub">Live online sessions where doctors and healthcare professionals share practical skills, real cases and career guidance, on the topics students ask for.' +
-        (DATA && DATA.held ? ' ' + DATA.held + ' events held so far.' : '') + '</span></div>' +
-        (live ? '<div class="stack" style="gap:10px"><span class="k">Open now</span>' + live + '</div>' : (DATA ? '' : '<p class="muted" style="margin:0">Checking for open sessions…</p>')) +
-        '<div class="stack" style="gap:10px"><span class="k">For students</span>' +
-        link(pageUrl('survey'), 'Student needs survey', '2 minutes · tell us what to cover next') +
-        link(pageUrl('library'), 'Past sessions', 'Recordings and slides', true) + '</div>' +
-        '<div class="stack" style="gap:10px"><span class="k">For doctors and speakers</span>' +
-        link(pageUrl('speaker'), 'Speak to students', '2 minutes · offer one session') + '</div>' +
-        '<p class="muted" style="font-size:.82rem;text-align:center;margin:4px 0 0">Dates, Zoom links and reminders are shared on WhatsApp.</p></div>';
-    };
+PAGES.home = function () {
+  var open = (DATA && DATA.open) || [];
+  var top = document.querySelector('header.top'); if (top) top.style.display = 'none';
+  function link(href, title, sub, ghost) {
+    return '<a class="btn block' + (ghost ? ' ghost' : '') + '" href="' + esc(href) + '" style="height:auto;min-height:60px;padding:10px 16px;flex-direction:column;gap:2px;white-space:normal;text-align:center">' +
+      '<span>' + esc(title) + '</span>' + (sub ? '<small style="font-weight:400;opacity:.85;font-size:.8rem">' + esc(sub) + '</small>' : '') + '</a>';
+  }
+  var live = open.map(function (s) {
+    var when = [prettyDate(s.date, true), s.time].filter(Boolean).join(' · '), who = speakerNamesText(s);
+    var sub = [s.title, who, s.collab ? 'In collaboration with ' + s.collab : '', when].filter(Boolean).join(' · ');
+    return (s.reg ? link(pageUrl('register', s.id), 'Register: ' + eventLabel(s), sub) : '') +
+      (s.fb ? link(pageUrl('feedback', s.id), 'Feedback: ' + eventLabel(s), s.title, true) : '');
+  }).join('');
+  app.innerHTML = '<div class="stack" style="gap:14px">' +
+    '<div class="hero"><span class="tag">Umoor Sehhat</span><h1 style="font-size:1.45rem;line-height:1.25">Medical and Allied Health Students Programme</h1>' +
+    '<span class="sub">Live online sessions where doctors and healthcare professionals share practical skills, real cases and career guidance, on the topics students ask for.' +
+    (DATA && DATA.held ? ' ' + DATA.held + ' events held so far.' : '') + '</span></div>' +
+    (live ? '<div class="stack" style="gap:10px"><span class="k">Open now</span>' + live + '</div>' : (DATA ? '' : '<p class="muted" style="margin:0">Checking for open sessions…</p>')) +
+    '<div class="stack" style="gap:10px"><span class="k">For students</span>' +
+    link(pageUrl('survey'), 'Student needs survey', '2 minutes · tell us what to cover next') +
+    link(pageUrl('library'), 'Past sessions', 'Recordings and slides', true) + '</div>' +
+    '<div class="stack" style="gap:10px"><span class="k">For doctors and speakers</span>' +
+    link(pageUrl('speaker'), 'Speak to students', '2 minutes · offer one session') + '</div>' +
+    '<p class="muted" style="font-size:.82rem;text-align:center;margin:4px 0 0">Dates, Zoom links and reminders are shared on WhatsApp.</p></div>';
+};
 
-    function render() { (PAGES[FORM_TYPE] || function () { app.innerHTML = '<p class="msg bad">This page does not exist.</p>'; })(); window.scrollTo(0, 0); }
+function render() { (PAGES[FORM_TYPE] || function () { app.innerHTML = '<p class="msg bad">This page does not exist.</p>'; })(); window.scrollTo(0, 0); }
 
-    if (FORM_TYPE === 'survey' || FORM_TYPE === 'speaker') render();
-    else if (FORM_TYPE === 'home') { // show the buttons at once, then add any open sessions
-      render();
-      run('getPublicData', 'home').then(function (d) { if (d && d.ok) { DATA = d; render(); } }).catch(function () { DATA = { open: [] }; render(); });
-    }
-    else run('getPublicData', FORM_TYPE, SESSION_ID, TOKEN).then(function (d) {
-      if (!d.ok) { app.innerHTML = '<p class="msg bad">' + esc(d.message) + '</p>'; return; }
-      DATA = d; render();
-    }).catch(function (e) { app.innerHTML = '<p class="msg bad">Could not load: ' + esc(e && e.message || e) + '</p>'; });
-  </script>
+if (FORM_TYPE === 'home') { // show the buttons at once, then add any open sessions
+  render();
+  run('getPublicData', 'home').then(function (d) { if (d && d.ok) { DATA = d; render(); } }).catch(function () { DATA = { open: [] }; render(); });
+} else if (FORM_TYPE === 'survey' || FORM_TYPE === 'speaker') {
+  var _shown = false, _show = function (d) { if (_shown) return; _shown = true; DATA = d || { ok: true, lists: null }; render(); };
+  setTimeout(function () { _show(null); }, 8000);
+  run('getPublicData', FORM_TYPE).then(_show).catch(function () { _show(null); });
+} else {
+  run('getPublicData', FORM_TYPE, SESSION_ID, TOKEN).then(function (d) {
+    if (!d.ok) { app.innerHTML = '<p class="msg bad">' + esc(d.message) + '</p>'; return; }
+    DATA = d; render();
+  }).catch(function (e) { app.innerHTML = '<p class="msg bad">Could not load: ' + esc(e && e.message || e) + '</p>'; });
+}
+</script>
 </body>
 </html>

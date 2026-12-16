@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Medical and Allied Health Students Programme</title>
   <script>window.API_URL = "https://script.google.com/macros/s/AKfycbykw74JxUOsAoXJ0wN-SCt_rvj7MrtP8C9KhXtmgreYF0d7gNaaFYUHeqs15RMJTSlZpQ/exec";</script>
-
-  
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -133,7 +131,6 @@
   .scroll { overflow-x: auto; }
   @media print { .noprint { display: none !important; } body { background: #fff; } .card { border: none; } }
 </style>
-
   <style>
     .shell { display: flex; flex-wrap: wrap; min-height: 100vh; }
     aside.side { flex: 1 1 232px; max-width: 260px; padding: 20px 14px; border-right: 1px solid var(--line); background: var(--side); display: flex; flex-direction: column; gap: 2px; }
@@ -196,7 +193,7 @@
     .col ul { list-style: none; margin: 0; padding: 10px; border-radius: 16px; background: #EDF1EF; display: flex; flex-direction: column; gap: 10px; min-height: 90px; }
     .col li.card { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
     .modal { position: fixed; inset: 0; background: rgba(14,30,43,.45); display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow-y: auto; z-index: 40; }
-    .modal .card { width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 14px; }
+    .modal .card { width: 100%; max-width: 680px; display: flex; flex-direction: column; gap: 14px; }
     textarea.caption { min-height: 320px; font-size: .9rem; }
     canvas#poster { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
     .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; z-index: 60; display: none; font-size: .9rem; }
@@ -206,6 +203,16 @@
     .formgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
     input[type=text], input[type=email], input[type=tel], input[type=date], input[type=number], input[type=url], select { height: 42px; border-radius: 10px; font-size: .95rem; }
     textarea { border-radius: 10px; font-size: .95rem; }
+    .subbox { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--side); display: flex; flex-direction: column; gap: 10px; }
+    .lrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px 0; border-top: 1px solid var(--line-2); }
+    .lrow:first-child { border-top: 0; }
+    .lrow.arch { opacity: .62; }
+    .subtabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .subtabs button.on { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .chkgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+    .chkitem { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-weight: 500; font-size: .88rem; cursor: pointer; margin: 0; }
+    .chkitem input { width: 16px; height: 16px; margin: 0; accent-color: var(--teal); }
+    .chkitem:has(input:checked) { border-color: var(--teal); background: var(--tint); }
     @media print { aside.side, .noprint { display: none !important; } main.main { padding: 0; } }
   </style>
 </head>
@@ -224,163 +231,278 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script>
-  var TRACKS = [
-    'Clinical reasoning', 'Emergencies and red flags', 'ECG, ABG and X-ray reading', 'Prescribing and ward skills',
-    'Communication and ethics', 'Research and case reports', 'Career and specialty', 'PG exams and pathways abroad',
-    'Wellbeing, purpose and faith', 'Allied health (nutrition, physio, nursing)'
-  ];
-  var TRACK_INFO = {
-    'Clinical reasoning': 'History, examination and working out a differential diagnosis',
-    'Emergencies and red flags': 'Spotting red flags and managing acute cases',
-    'ECG, ABG and X-ray reading': 'Step-by-step interpretation of ECGs, blood gases and X-rays',
-    'Prescribing and ward skills': 'Safe prescribing, drug interactions and daily ward work',
-    'Communication and ethics': 'Talking to patients, consent and ethical dilemmas',
-    'Research and case reports': 'Starting research, writing case reports and presenting',
-    'Career and specialty': 'Choosing a specialty and what training involves',
-    'PG exams and pathways abroad': 'PG exam strategy and training overseas',
-    'Wellbeing, purpose and faith': 'Burnout, balance, purpose and faith in medicine',
-    'Allied health (nutrition, physio, nursing)': 'Nutrition, physiotherapy and nursing roles and careers'
-  };
-  var COURSES = ['MBBS', 'BDS', 'BPT (Physiotherapy)', 'BHMS', 'BAMS', 'Nursing', 'Nutrition / Dietetics', 'Pharmacy', 'Other'];
-  var YEARS = ['1st year', '2nd year', '3rd year', 'Final year', 'Intern', 'Graduate / PG aspirant'];
-  var FORMATS = ['Doctor Talk', 'Clinical Masterclass', 'Expert Panel', 'Mentor Circle'];
-  var DAYS = ['Friday', 'Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Any weekday', 'Weekends only', 'Weekdays only'];
-  var SLOTS = ['6:00 PM IST', '6:30 PM IST', '7:00 PM IST', '7:30 PM IST', '8:00 PM IST', '8:30 PM IST', '9:00 PM IST', '9:30 PM IST'];
+var TRACKS = [
+  'Clinical reasoning', 'Emergencies and red flags', 'ECG, ABG and X-ray reading', 'Prescribing and ward skills',
+  'Communication and ethics', 'Research and case reports', 'Career and specialty', 'PG exams and pathways abroad',
+  'Wellbeing, purpose and faith', 'Allied health (nutrition, physio, nursing)'
+];
+var TRACK_INFO = {
+  'Clinical reasoning': 'History, examination and working out a differential diagnosis',
+  'Emergencies and red flags': 'Spotting red flags and managing acute cases',
+  'ECG, ABG and X-ray reading': 'Step-by-step interpretation of ECGs, blood gases and X-rays',
+  'Prescribing and ward skills': 'Safe prescribing, drug interactions and daily ward work',
+  'Communication and ethics': 'Talking to patients, consent and ethical dilemmas',
+  'Research and case reports': 'Starting research, writing case reports and presenting',
+  'Career and specialty': 'Choosing a specialty and what training involves',
+  'PG exams and pathways abroad': 'PG exam strategy and training overseas',
+  'Wellbeing, purpose and faith': 'Burnout, balance, purpose and faith in medicine',
+  'Allied health (nutrition, physio, nursing)': 'Nutrition, physiotherapy and nursing roles and careers'
+};
+var COURSES = ['MBBS', 'BDS', 'BPT (Physiotherapy)', 'BHMS', 'BAMS', 'Nursing', 'Nutrition / Dietetics', 'Pharmacy', 'Other'];
+var YEARS = ['1st year', '2nd year', '3rd year', 'Final year', 'Intern', 'Graduate / PG aspirant'];
+var FORMATS = ['Doctor Talk', 'Clinical Masterclass', 'Expert Panel', 'Mentor Circle'];
+var DAYS = ['Friday', 'Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Any weekday', 'Weekends only', 'Weekdays only'];
+var SLOTS = ['6:00 PM IST', '6:30 PM IST', '7:00 PM IST', '7:30 PM IST', '8:00 PM IST', '8:30 PM IST', '9:00 PM IST', '9:30 PM IST'];
 
-  function esc(v) {
-    return String(v === undefined || v === null ? '' : v)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  }
-  function $(sel, root) { return (root || document).querySelector(sel); }
-  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+var LIST_DEFAULTS = {
+  formats: [
+    { name: 'Doctor Talk', desc: 'One expert shares experience or career guidance', state: 'active', min: 1, max: 1 },
+    { name: 'Clinical Masterclass', desc: 'Hands-on skill teaching (ECG, ABG, X-ray…)', state: 'active', min: 1, max: 1 },
+    { name: 'Expert Panel', desc: 'Multidisciplinary or collaborative sessions', state: 'active', min: 2, max: 4 },
+    { name: 'Mentor Circle', desc: 'Small-group Q&A or mentoring', state: 'active', min: 1, max: 2 }
+  ],
+  areas: TRACKS.map(function (t) { return { name: t, desc: TRACK_INFO[t] || '', state: 'active' }; }),
+  courses: COURSES.map(function (c) { return { name: c, desc: '', state: 'active' }; }),
+  years: YEARS.map(function (y) { return { name: y, desc: '', state: 'active' }; })
+};
 
-  function chipsHtml(name, options, type) {
-    return '<div class="chips">' + options.map(function (o) {
-      return '<label class="chip"><input type="' + (type || 'checkbox') + '" name="' + esc(name) + '" value="' + esc(o) +
-        '"><span>' + esc(o) + '</span></label>';
-    }).join('') + '</div>';
-  }
-  function chipsHtmlWithInfo(name, options, infoMap, type) {
-    return '<div class="chips">' + options.map(function (o) {
-      var info = infoMap && infoMap[o] ? infoMap[o] : '';
-      return '<label class="chip"><input type="' + (type || 'checkbox') + '" name="' + esc(name) + '" value="' + esc(o) +
-        '"><span><div style="font-weight:600">' + esc(o) + '</div>' + (info ? '<div style="font-size:0.85rem;margin-top:4px;color:#666">' + esc(info) + '</div>' : '') + '</span></label>';
-    }).join('') + '</div>';
-  }
-  function selectHtml(name, options, placeholder) {
-    return '<select name="' + esc(name) + '"><option value="">' + esc(placeholder || 'Choose…') + '</option>' +
-      options.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select>';
-  }
-  function checkedValues(form, name) {
-    return $all('input[name="' + name + '"]:checked', form).map(function (i) { return i.value; });
-  }
-  function ordinal(n) {
-    n = parseInt(n, 10); if (!n) return '';
-    var s = ['th', 'st', 'nd', 'rd'], v = n % 100;
-    return n + (s[(v - 20) % 10] || s[v] || s[0]);
-  }
-  function prettyDate(iso, withDay) {
-    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '';
-    var p = iso.split('-').map(Number);
-    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
-    var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    var core = ordinal(p[2]) + ' ' + months[p[1] - 1] + ' ' + p[0];
-    return withDay ? days[d.getUTCDay()] + ', ' + core : core;
-  }
-  /** Reads an image file, shrinks it to maxSide px, returns {name, mime, b64}. */
-  function readImage(file, maxSide) {
-    return new Promise(function (resolve, reject) {
-      if (!file) return resolve(null);
-      var r = new FileReader();
-      r.onerror = reject;
-      r.onload = function () {
-        var img = new Image();
-        img.onerror = function () { reject(new Error('That file is not an image.')); };
-        img.onload = function () {
-          var k = Math.min(1, (maxSide || 900) / Math.max(img.width, img.height));
-          var c = document.createElement('canvas');
-          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-          var cx = c.getContext('2d'); cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, c.width, c.height); cx.drawImage(img, 0, 0, c.width, c.height);
-          var url = c.toDataURL('image/jpeg', 0.88);
-          resolve({ name: file.name, mime: 'image/jpeg', b64: url.split(',')[1], dataUrl: url });
-        };
-        img.src = r.result;
+function normalizeLists(raw) {
+  var parsed = raw;
+  if (typeof raw === 'string') { try { parsed = JSON.parse(raw || 'null'); } catch (e) { parsed = null; } }
+  var out = {};
+  Object.keys(LIST_DEFAULTS).forEach(function (k) {
+    var src = parsed && Array.isArray(parsed[k]) && parsed[k].length ? parsed[k] : LIST_DEFAULTS[k];
+    out[k] = src.map(function (it) {
+      var o = {
+        name: String(it && it.name || '').trim(),
+        desc: String(it && it.desc || '').trim(),
+        state: ['active', 'paused', 'archived'].indexOf(it && it.state) >= 0 ? it.state : 'active'
       };
-      r.readAsDataURL(file);
-    });
+      if (k === 'formats') {
+        o.min = Math.min(8, Math.max(1, parseInt(it && it.min, 10) || 1));
+        o.max = Math.min(8, Math.max(o.min, parseInt(it && it.max, 10) || 1));
+      }
+      return o;
+    }).filter(function (it) { return !!it.name; });
+  });
+  return out;
+}
+function listItems(lists, key, mode) {
+  var arr = normalizeLists(lists)[key] || [];
+  if (mode === 'public') return arr.filter(function (i) { return i.state === 'active'; });
+  if (mode === 'admin') return arr.filter(function (i) { return i.state !== 'archived'; });
+  return arr;
+}
+function listNames(lists, key, mode, extra) {
+  var names = listItems(lists, key, mode).map(function (i) { return i.name; });
+  var seen = {};
+  names.forEach(function (n) { seen[n] = true; });
+  (Array.isArray(extra) ? extra : extra ? [extra] : []).forEach(function (n) {
+    n = String(n || '').trim();
+    if (n && !seen[n]) { seen[n] = true; names.push(n); }
+  });
+  return names;
+}
+function listInfoMap(lists, key) {
+  var m = {};
+  listItems(lists, key, 'all').forEach(function (i) { if (i.desc) m[i.name] = i.desc; });
+  return m;
+}
+function formatMeta(lists, name) {
+  var items = listItems(lists, 'formats', 'all');
+  var low = String(name || '').trim().toLowerCase();
+  for (var i = 0; i < items.length; i++) {
+    if (items[i].name.toLowerCase() === low) return items[i];
   }
-  function run(fn) {
-    var args = Array.prototype.slice.call(arguments, 1);
-    if (window.API_URL) { // website version: talk to the Apps Script backend without any Google sign-in
-      return fetch(window.API_URL, {
-        method: 'POST', credentials: 'omit', redirect: 'follow',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ fn: fn, args: args })
-      }).then(function (r) {
-        if (!r.ok) throw new Error('The server did not answer (' + r.status + ').');
-        return r.json();
-      }).then(function (j) {
-        if (j && j.__error) throw new Error(j.__error);
-        return j ? j.result : null;
-      });
-    }
-    return new Promise(function (resolve, reject) {
-      var r = google.script.run.withSuccessHandler(resolve).withFailureHandler(function (e) { reject(e); });
-      r[fn].apply(r, args);
-    });
-  }
-  var TICK = '<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
-  /** "17th Event · Doctor Talk" — one running number across every format. */
-  function eventLabel(s) { return (s && s.number ? ordinal(s.number) + ' Event · ' : '') + ((s && s.format) || 'Doctor Talk'); }
-  function trackName(t) { return String(t || '').replace(/\s*\(.*\)$/, ''); }
-  function normQ(q) { return String(q || '').toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim(); }
-  /** 24-hour [h, m] from "8:00 PM". */
-  function parseTime(t) {
-    var m = String(t || '').match(/(\d{1,2})[:.](\d{2})\s*(am|pm)?/i); if (!m) return [20, 0];
-    var h = parseInt(m[1], 10) % 12; if (/pm/i.test(m[3] || 'pm')) h += 12; return [h, parseInt(m[2], 10)];
-  }
-  /** Google Calendar link for a session (IST), 60 minutes unless told otherwise. */
-  function calendarLink(s, details, minutes) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(s.date || '')) return '';
-    var hm = parseTime(s.time), p = s.date.split('-').map(Number);
-    var start = new Date(Date.UTC(p[0], p[1] - 1, p[2], hm[0], hm[1]) - 330 * 60000);
-    var end = new Date(start.getTime() + (minutes || 60) * 60000);
-    var f = function (d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
-    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(eventLabel(s) + ': ' + (s.title || '')) +
-      '&dates=' + f(start) + '/' + f(end) + '&details=' + encodeURIComponent(details || '');
-  }
-  function optionCards(name, options, info, type) {
-    return '<div class="opts">' + options.map(function (o) {
-      return '<label class="ocard"><input type="' + (type || 'checkbox') + '" name="' + esc(name) + '" value="' + esc(o) + '"><span class="box" aria-hidden="true">' + TICK + '</span>' +
-        '<span><b>' + esc(trackName(o)) + '</b>' + (info && info[o] ? '<small>' + esc(info[o]) + '</small>' : '') + '</span></label>';
-    }).join('') + '</div>';
-  }
-  function setChecked(form, name, values) {
-    values = values || [];
-    $all('input[name="' + name + '"]', form).forEach(function (i) { i.checked = values.indexOf(i.value) >= 0; });
-  }
-</script>
+  return { name: name || 'Doctor Talk', desc: '', state: 'active', min: 1, max: 1 };
+}
+function splitAreas(v) {
+  return String(v || '').split('|').map(function (x) { return x.trim(); }).filter(Boolean);
+}
+function areaDisplay(v) {
+  return splitAreas(v).map(trackName).join(' × ');
+}
+function coList(s) {
+  if (!s || !s.coSpeakers) return [];
+  if (Array.isArray(s.coSpeakers)) return s.coSpeakers;
+  try { var a = JSON.parse(s.coSpeakers || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+}
+function speakersOf(s) {
+  if (!s) return [];
+  if (Array.isArray(s.speakers) && s.speakers.length) return s.speakers;
+  var out = [];
+  if (s.speakerName) out.push({ name: s.speakerName, creds: s.speakerCreds || '', role: s.speakerRole || '', part: s.leadPart || '' });
+  coList(s).forEach(function (c) {
+    if (c && c.name) out.push({ name: c.name, creds: c.creds || '', role: c.role || '', part: c.part || '' });
+  });
+  return out;
+}
+function speakerNamesText(s) {
+  var names = speakersOf(s).map(function (x) { return x.name; }).filter(Boolean);
+  if (!names.length) return '';
+  if (names.length === 1) return names[0];
+  if (names.length === 2) return names[0] + ' & ' + names[1];
+  return names.slice(0, -1).join(', ') + ' & ' + names[names.length - 1];
+}
 
+function esc(v) {
+  return String(v === undefined || v === null ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function $(sel, root) { return (root || document).querySelector(sel); }
+function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+function chipsHtml(name, options, type) {
+  return '<div class="chips">' + options.map(function (o) {
+    return '<label class="chip"><input type="' + (type || 'checkbox') + '" name="' + esc(name) + '" value="' + esc(o) +
+      '"><span>' + esc(o) + '</span></label>';
+  }).join('') + '</div>';
+}
+function chipsHtmlWithInfo(name, options, infoMap, type) {
+  return '<div class="chips">' + options.map(function (o) {
+    var info = infoMap && infoMap[o] ? infoMap[o] : '';
+    return '<label class="chip"><input type="' + (type || 'checkbox') + '" name="' + esc(name) + '" value="' + esc(o) +
+      '"><span><div style="font-weight:600">' + esc(o) + '</div>' + (info ? '<div style="font-size:0.85rem;margin-top:4px;color:#666">' + esc(info) + '</div>' : '') + '</span></label>';
+  }).join('') + '</div>';
+}
+function selectHtml(name, options, placeholder) {
+  return '<select name="' + esc(name) + '"><option value="">' + esc(placeholder || 'Choose…') + '</option>' +
+    options.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select>';
+}
+function checkedValues(form, name) {
+  return $all('input[name="' + name + '"]:checked', form).map(function (i) { return i.value; });
+}
+function ordinal(n) {
+  n = parseInt(n, 10); if (!n) return '';
+  var s = ['th', 'st', 'nd', 'rd'], v = n % 100;
+  return n + (s[(v - 20) % 10] || s[v] || s[0]);
+}
+function prettyDate(iso, withDay) {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '';
+  var p = iso.split('-').map(Number);
+  var d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+  var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var core = ordinal(p[2]) + ' ' + months[p[1] - 1] + ' ' + p[0];
+  return withDay ? days[d.getUTCDay()] + ', ' + core : core;
+}
+/** Reads an image file, shrinks it to maxSide px, returns {name, mime, b64}. */
+function readImage(file, maxSide) {
+  return new Promise(function (resolve, reject) {
+    if (!file) return resolve(null);
+    var r = new FileReader();
+    r.onerror = reject;
+    r.onload = function () {
+      var img = new Image();
+      img.onerror = function () { reject(new Error('That file is not an image.')); };
+      img.onload = function () {
+        var k = Math.min(1, (maxSide || 900) / Math.max(img.width, img.height));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        var cx = c.getContext('2d'); cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, c.width, c.height); cx.drawImage(img, 0, 0, c.width, c.height);
+        var url = c.toDataURL('image/jpeg', 0.88);
+        resolve({ name: file.name, mime: 'image/jpeg', b64: url.split(',')[1], dataUrl: url });
+      };
+      img.src = r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+function run(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  if (window.API_URL) { // website version: talk to the Apps Script backend without any Google sign-in
+    return fetch(window.API_URL, {
+      method: 'POST', credentials: 'omit', redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ fn: fn, args: args })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('The server did not answer (' + r.status + ').');
+      return r.json();
+    }).then(function (j) {
+      if (j && j.__error) throw new Error(j.__error);
+      return j ? j.result : null;
+    });
+  }
+  return new Promise(function (resolve, reject) {
+    var r = google.script.run.withSuccessHandler(resolve).withFailureHandler(function (e) { reject(e); });
+    r[fn].apply(r, args);
+  });
+}
+var TICK = '<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
+/** "17th Event · Doctor Talk" — one running number across every format. */
+function eventLabel(s) { return (s && s.number ? ordinal(s.number) + ' Event · ' : '') + ((s && s.format) || 'Doctor Talk'); }
+function trackName(t) { return String(t || '').replace(/\s*\(.*\)$/, ''); }
+function normQ(q) { return String(q || '').toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim(); }
+/** 24-hour [h, m] from "8:00 PM". */
+function parseTime(t) {
+  var m = String(t || '').match(/(\d{1,2})[:.](\d{2})\s*(am|pm)?/i); if (!m) return [20, 0];
+  var h = parseInt(m[1], 10) % 12; if (/pm/i.test(m[3] || 'pm')) h += 12; return [h, parseInt(m[2], 10)];
+}
+/** Google Calendar link for a session (IST), 60 minutes unless told otherwise. */
+function calendarLink(s, details, minutes) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s.date || '')) return '';
+  var hm = parseTime(s.time), p = s.date.split('-').map(Number);
+  var start = new Date(Date.UTC(p[0], p[1] - 1, p[2], hm[0], hm[1]) - 330 * 60000);
+  var end = new Date(start.getTime() + (minutes || 60) * 60000);
+  var f = function (d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(eventLabel(s) + ': ' + (s.title || '')) +
+    '&dates=' + f(start) + '/' + f(end) + '&details=' + encodeURIComponent(details || '');
+}
+function optionCards(name, options, info, type, keepExact) {
+  return '<div class="opts">' + options.map(function (o) {
+    return '<label class="ocard"><input type="' + (type || 'checkbox') + '" name="' + esc(name) + '" value="' + esc(o) + '"><span class="box" aria-hidden="true">' + TICK + '</span>' +
+      '<span><b>' + esc(keepExact ? o : trackName(o)) + '</b>' + (info && info[o] ? '<small>' + esc(info[o]) + '</small>' : '') + '</span></label>';
+  }).join('') + '</div>';
+}
+function setChecked(form, name, values) {
+  values = values || [];
+  $all('input[name="' + name + '"]', form).forEach(function (i) { i.checked = values.indexOf(i.value) >= 0; });
+}
+</script>
   <script>
 var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
 </script>
-
   <script>
     var BASE_URL = (location.origin + location.pathname.replace(/[^/]*$/, ''));
     var KEY = '', D = null, TAB = 'today', SEL = null, EDIT = null;
     var view = document.getElementById('view');
     var STATUSES = ['Planned', 'Confirmed', 'Done', 'Cancelled'];
     var SPEAKER_STATUSES = ['Submitted', 'Invited', 'Confirmed', 'Done', 'Declined'];
-    var STUDIO = { sessionId: null, photo: null, photoFor: null, logo: null, regText: '' };
-    var UI = { allQ: false, pastShown: 20, plan: false, report: { from: '', to: '', open: null } };
+    var STUDIO = { sessionId: null, photos: {}, photoKey: '', logo: null, regText: '' };
+    var UI = { allQ: false, pastShown: 20, plan: false, report: { from: '', to: '', open: null }, listTab: 'formats', listsDraft: null, listsDirty: false };
 
     /* ------------------------------------------------------------ basics */
     function toast(t) { var el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(function () { el.style.display = 'none'; }, 2600); }
     function fail(e) { toast('Error: ' + (e && e.message || e)); }
     function api(fn) { var a = Array.prototype.slice.call(arguments, 1); return run.apply(null, [fn, KEY].concat(a)); }
     function url(page, s) { return BASE_URL + '?page=' + page + (s ? '&s=' + encodeURIComponent(s) : ''); }
-    function briefUrl(s) { return s.speakerToken ? BASE_URL + '?page=brief&s=' + encodeURIComponent(s.id) + '&k=' + encodeURIComponent(s.speakerToken) : ''; }
+    function briefUrl(s, tok) { var k = tok || (s && s.speakerToken); return k ? BASE_URL + '?page=brief&s=' + encodeURIComponent(s.id) + '&k=' + encodeURIComponent(k) : ''; }
+    function adminLists() { return D && D.config && D.config.lists ? D.config.lists : null; }
+    function sessionSpeakers(s) {
+      if (!s) return [];
+      var out = [{ idx: 0, isLead: true, speakerId: s.speakerId || '', name: s.speakerName || '', creds: s.speakerCreds || '', role: s.speakerRole || '', part: s.leadPart || '', token: s.speakerToken || '', bio: s.speakerBio || '', photoId: s.speakerPhotoId || '' }];
+      coList(s).forEach(function (c, i) {
+        if (c && c.name) out.push({ idx: i + 1, isLead: false, speakerId: c.speakerId || '', name: c.name || '', creds: c.creds || '', role: c.role || '', part: c.part || '', token: c.token || '', bio: c.bio || '', photoId: c.photoId || '' });
+      });
+      if (!out[0].name && out.length > 1) out.shift();
+      return out.filter(function (x) { return !!x.name || x.isLead; });
+    }
+    function speakerPhotoId(spObj) {
+      if (!spObj) return '';
+      if (spObj.photoId) return spObj.photoId;
+      var rec = spObj.speakerId ? byId(D.speakers, spObj.speakerId) : null;
+      return rec && rec.photoId ? rec.photoId : '';
+    }
+    function speakerHasBio(spObj) {
+      if (!spObj) return false;
+      if (spObj.bio) return true;
+      var rec = spObj.speakerId ? byId(D.speakers, spObj.speakerId) : null;
+      return !!(rec && rec.bio);
+    }
+    function speakerPhoneObj(spObj) {
+      var rec = spObj && spObj.speakerId ? byId(D.speakers, spObj.speakerId) : null;
+      return rec ? rec.whatsapp : '';
+    }
     function copy(text) {
       var ok = function () { toast('Copied'); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, function () { fallbackCopy(text); ok(); });
@@ -457,7 +579,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     function go(tab, sel) { TAB = tab; SEL = sel || null; EDIT = null; UI.allQ = false; draw(); }
     function draw() { drawSide(); (VIEWS[TAB] || VIEWS.today)(); window.scrollTo(0, 0); }
     function redraw() { var y = window.scrollY; drawSide(); (VIEWS[TAB] || VIEWS.today)(); window.scrollTo(0, y); }
-    function refresh() { return api('getAdminData').then(function (d) { D = d; redraw(); }).catch(fail); }
+    function refresh() { return api('getAdminData').then(function (d) { D = d; UI.listsDraft = null; UI.listsDirty = false; redraw(); }).catch(fail); }
     function openSession(id) { go('sessions', id); }
 
     $('#loginForm').onsubmit = function (e) {
@@ -475,7 +597,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var VIEWS = {};
 
     /* ---------------------------------------------- run sheet per session */
-    // Each step: id, days relative to the session, label, done test, button.
     function steps(s) {
       var has = function (k) { return String(s.checklist || '').split(',').indexOf(k) >= 0; };
       var qs = qGroups(s), sid = esc(s.id);
@@ -520,27 +641,44 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var CAPTION_KINDS = [['announce', 'Announcement (7 days before)'], ['reminder', 'Reminder (2 days before)'], ['today', 'On the day, with Zoom link'], ['thanks', 'After: thanks and feedback'],
       ['brief', 'To the speaker: their private page'], ['speakerSummary', 'To the speaker: feedback summary'], ['survey', 'Needs survey call'], ['invite', 'Speaker invitation'], ['calendar', 'Term calendar']];
     var STEP_OF_CAPTION = { brief: 'brief', announce: 'announce', reminder: 'reminder', today: 'today', thanks: 'thanks', speakerSummary: 'speakerfb' };
-    function speakerPhone(s) { var sp = s && s.speakerId ? byId(D.speakers, s.speakerId) : null; return sp ? sp.whatsapp : ''; }
-    function captionFor(id, kind) {
+    function captionFor(id, kind, spIdx) {
       var s = id ? byId(D.sessions, id) : {};
       if (kind === 'brief' && s && !s.speakerToken) {
-        return api('saveSession', { id: s.id }).then(function () { return api('getAdminData'); }).then(function (d) { D = d; captionFor(id, kind); }).catch(fail);
+        return api('saveSession', { id: s.id }).then(function () { return api('getAdminData'); }).then(function (d) { D = d; captionFor(id, kind, spIdx); }).catch(fail);
       }
-      var toSpeaker = kind === 'brief' || kind === 'speakerSummary';
-      var phone = toSpeaker ? speakerPhone(s) : '';
+      var list = id ? sessionSpeakers(s).filter(function (x) { return !!x.name; }) : [];
+      var curIdx = typeof spIdx === 'number' ? spIdx : 0;
+      if (curIdx >= list.length) curIdx = 0;
+      var spPickerHtml = (id && list.length > 1) ? '<div id="msWrap" style="display:none"><label for="ms">Speaker</label><select id="ms">' +
+        list.map(function (sp, i) { return '<option value="' + i + '"' + (i === curIdx ? ' selected' : '') + '>' + esc(sp.name) + (sp.part ? ' (' + esc(sp.part) + ')' : '') + '</option>'; }).join('') + '</select></div>' : '';
       var m = $('#modal');
       m.innerHTML = '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="card">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 id="mh" style="margin:0">WhatsApp message</h2><button class="ghost small" id="mx">Close</button></div>' +
         (id ? '<p class="hint" style="margin:0">' + esc(eventLabel(s)) + ' · ' + esc(s.title) + '</p>' : '') +
         '<label for="mk" style="position:absolute;left:-5000px">Message</label><select id="mk">' + CAPTION_KINDS.filter(function (c) { return id || ['survey', 'invite', 'calendar'].indexOf(c[0]) >= 0; }).map(function (c) { return '<option value="' + c[0] + '"' + (c[0] === kind ? ' selected' : '') + '>' + c[1] + '</option>'; }).join('') + '</select>' +
+        spPickerHtml +
         '<textarea class="caption" id="mt" aria-label="Message text"></textarea><p class="hint" style="margin:0">Read it before you send. *Stars* make bold text in WhatsApp.</p>' +
-        '<div class="actions"><button id="mw">' + (phone ? 'Send to speaker on WhatsApp' : 'Open in WhatsApp') + '</button><button class="ghost" id="mc">Copy</button></div></div></div>';
-      var fill = function () { var k = $('#mk').value; $('#mt').value = caption(k, s || {}); kind = k; };
+        '<div class="actions"><button id="mw">Open in WhatsApp</button><button class="ghost" id="mc">Copy</button></div></div></div>';
+      var activeSp = function () { return list[($('#ms') ? parseInt($('#ms').value, 10) : curIdx) || 0] || null; };
+      var fill = function () {
+        var k = $('#mk').value; kind = k;
+        var toSpeaker = k === 'brief' || k === 'speakerSummary';
+        if ($('#msWrap')) $('#msWrap').style.display = toSpeaker ? '' : 'none';
+        var sp = toSpeaker ? activeSp() : null;
+        $('#mt').value = caption(k, s || {}, sp);
+        var ph = toSpeaker && sp ? speakerPhoneObj(sp) : '';
+        $('#mw').textContent = ph ? 'Send to ' + sp.name.split(' ')[0] + ' on WhatsApp' : toSpeaker ? 'Send to speaker on WhatsApp' : 'Open in WhatsApp';
+      };
       fill();
       $('#mk').onchange = fill;
+      if ($('#ms')) $('#ms').onchange = fill;
       var used = function () { if (id && STEP_OF_CAPTION[kind]) markStep(id, STEP_OF_CAPTION[kind], true); };
       $('#mc').onclick = function () { copy($('#mt').value); used(); };
-      $('#mw').onclick = function () { wa($('#mt').value, (kind === 'brief' || kind === 'speakerSummary') ? speakerPhone(s) : ''); used(); };
+      $('#mw').onclick = function () {
+        var toSpeaker = kind === 'brief' || kind === 'speakerSummary';
+        wa($('#mt').value, toSpeaker ? speakerPhoneObj(activeSp()) : '');
+        used();
+      };
       $('#mx').onclick = closeModal;
       m.firstChild.onclick = function (e) { if (e.target === m.firstChild) closeModal(); };
       $('#mt').focus();
@@ -558,7 +696,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         steps(s).forEach(function (st) {
           if (st.done) return;
           var due = daysUntil(st.due);
-          if (due <= 0) tasks.push({ when: due < 0 ? 'Overdue' : 'Today', cls: due < 0 ? 'amber' : 'amber', st: st, s: s, sort: due });
+          if (due <= 0) tasks.push({ when: due < 0 ? 'Overdue' : 'Today', cls: 'amber', st: st, s: s, sort: due });
           else if (due === 1) tasks.push({ when: 'Tomorrow', cls: '', st: st, s: s, sort: due });
         });
       });
@@ -591,8 +729,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         linkRow('Student needs survey', url('survey')) + linkRow('Speaker form', url('speaker')) + linkRow('Past sessions', url('library')) + '</div></section></div>';
       if (next) {
         var st = stats(next), ss = steps(next), nd = ss.filter(function (x) { return x.done; }).length, dd = daysUntil(next.date);
+        var nextAreas = areaDisplay(next.track);
         html += '<section class="card c2" style="gap:14px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="k">Next session</span>' + pill(dd === 0 ? 'Today' : dd === 1 ? 'Tomorrow' : 'In ' + dd + ' days', 'teal') + '</div>' +
-          '<div><p class="hint" style="margin:0 0 4px">' + esc(eventLabel(next)) + '</p><h2 style="font-size:1.25rem;margin:0">' + esc(next.title) + '</h2><p class="muted" style="margin:6px 0 0;font-size:.9rem">' + esc(next.speakerName || 'Speaker not set') + ' · ' + esc(shortDate(next.date)) + ' · ' + esc(next.time) + ' IST</p></div>' +
+          '<div><p class="hint" style="margin:0 0 4px">' + esc(eventLabel(next)) + (nextAreas ? ' · ' + esc(nextAreas) : '') + '</p><h2 style="font-size:1.25rem;margin:0">' + esc(next.title) + '</h2>' +
+          '<p class="muted" style="margin:6px 0 0;font-size:.9rem">' + esc(speakerNamesText(next) || 'Speaker not set') + ' · ' + esc(shortDate(next.date)) + ' · ' + esc(next.time) + ' IST</p>' +
+          (next.collab ? '<p class="hint" style="margin:4px 0 0">In collaboration with ' + esc(next.collab) + '</p>' : '') + '</div>' +
           '<div class="stat3"><div><b>' + st.regs.length + '</b><span>registered</span></div><div><b>' + qGroups(next).length + '</b><span>questions</span></div><div><b>' + nd + '/' + ss.length + '</b><span>steps done</span></div></div>' +
           '<button onclick="openSession(\'' + esc(next.id) + '\')">Open session</button></section>';
       } else html += '<section class="card c2"><span class="k">Next session</span><p class="muted">Nothing scheduled yet.</p><button class="ghost" onclick="go(\'plan\')">Plan from what students want</button></section>';
@@ -606,11 +747,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     /* ---------------------------------------------------------- term plan */
     VIEWS.plan = function () {
+      var lists = adminLists();
       var trackCount = {}; tally(D.survey, 'tracks', true).forEach(function (p) { trackCount[p[0]] = p[1]; });
-      var ideas = D.topics.slice().map(function (t) { return { t: t, n: trackCount[t.track] || 0 }; }).sort(function (a, b) { return b.n - a.n; });
+      var ideas = D.topics.slice().map(function (t) {
+        var n = splitAreas(t.track).reduce(function (m, a) { return Math.max(m, trackCount[a] || 0); }, 0);
+        return { t: t, n: n };
+      }).sort(function (a, b) { return b.n - a.n; });
       var maxN = Math.max.apply(null, [1].concat(ideas.map(function (x) { return x.n; })));
       var qs = tally(D.survey, 'question');
       var day = tally(D.survey, 'day', true)[0], slot = tally(D.survey, 'timeSlot')[0];
+      var areaOpts = listNames(lists, 'areas', 'admin'), fmtOpts = listNames(lists, 'formats', 'admin');
       var html = '<header class="ph"><div><h1>Term plan</h1><p class="muted" style="margin:4px 0 0">Plan sessions from what students ask for.</p></div>' +
         '<div class="actions"><button class="ghost" onclick="copy(url(\'survey\'))">Copy survey link</button><button class="ghost" onclick="captionFor(null,\'survey\')">Survey message</button></div></header>' +
         '<div class="cols"><section class="card c2" style="gap:16px;max-width:460px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0">What students want</h2><span class="hint">' + D.survey.length + ' responses</span></div>' +
@@ -621,10 +767,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<div><h3>Who answered</h3>' + bars(tally(D.survey, 'year'), 6) + '</div></section>' +
         '<section class="card c3" style="gap:14px"><div><h2 style="margin:0">Session ideas</h2><p class="hint" style="margin:2px 0 0">Ranked by how many students asked for the area.</p></div>' +
         '<form id="ideaForm" style="display:flex;gap:8px;flex-wrap:wrap"><label for="iT" style="position:absolute;left:-5000px">Session idea</label><input type="text" id="iT" placeholder="New session idea" style="flex:3 1 220px">' +
-        '<select id="iA" aria-label="Area" style="flex:2 1 170px"><option value="">Area…</option>' + TRACKS.map(function (x) { return '<option value="' + esc(x) + '">' + esc(trackName(x)) + '</option>'; }).join('') + '</select>' +
-        '<select id="iF" aria-label="Format" style="flex:1 1 150px">' + FORMATS.map(function (f) { return '<option>' + f + '</option>'; }).join('') + '</select><button>Add</button></form>' +
+        '<select id="iA" aria-label="Area" style="flex:2 1 170px"><option value="">Area…</option>' + areaOpts.map(function (x) { return '<option value="' + esc(x) + '">' + esc(trackName(x)) + '</option>'; }).join('') + '</select>' +
+        '<select id="iF" aria-label="Format" style="flex:1 1 150px">' + fmtOpts.map(function (f) { return '<option>' + esc(f) + '</option>'; }).join('') + '</select><button>Add</button></form>' +
         (ideas.length ? '<div class="scroll"><table><thead><tr><th>Session</th><th>Students asking</th><th></th></tr></thead><tbody>' + ideas.map(function (x) {
-          return '<tr><td><b>' + esc(x.t.title) + '</b><div class="hint">' + esc([x.t.format, trackName(x.t.track)].filter(Boolean).join(' · ')) + '</div></td>' +
+          return '<tr><td><b>' + esc(x.t.title) + '</b><div class="hint">' + esc([x.t.format, areaDisplay(x.t.track)].filter(Boolean).join(' · ')) + '</div></td>' +
             '<td style="width:130px"><div class="barline"><span class="t"><i style="width:' + (x.n / maxN * 100) + '%"></i></span><b>' + x.n + '</b></div></td>' +
             '<td style="text-align:right;white-space:nowrap"><button class="ghost small" onclick="ideaToSession(\'' + esc(x.t.id) + '\')">Schedule</button> <button class="danger small" aria-label="Delete idea" onclick="delIdea(\'' + esc(x.t.id) + '\')">×</button></td></tr>';
         }).join('') + '</tbody></table></div>' : '<p class="muted">No ideas yet. Read what students want, then add 8–10 ideas.</p>') + '</section></div>';
@@ -644,8 +790,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (SEL) return sessionPage(byId(D.sessions, SEL));
       var t = today(), up = upcoming(), past = sortedSessions().filter(function (s) { return !s.date || s.date < t || s.status === 'Cancelled'; });
       var row = function (s) {
-        var st = stats(s);
-        return '<tr><td style="white-space:nowrap">' + esc(shortDate(s.date)) + '<div class="hint">' + esc(s.time) + '</div></td><td><b>' + esc(eventLabel(s)) + '</b>: ' + esc(s.title) + '<div class="hint">' + esc(s.speakerName || 'Speaker not set') + '</div></td>' +
+        var st = stats(s), areas = areaDisplay(s.track);
+        return '<tr><td style="white-space:nowrap">' + esc(shortDate(s.date)) + '<div class="hint">' + esc(s.time) + '</div></td><td><b>' + esc(eventLabel(s)) + '</b>: ' + esc(s.title) +
+          '<div class="hint">' + esc([speakerNamesText(s) || 'Speaker not set', areas, s.collab ? 'w/ ' + s.collab : ''].filter(Boolean).join(' · ')) + '</div></td>' +
           '<td>' + statusPill(s) + '</td><td style="text-align:right">' + st.regs.length + '</td><td style="text-align:right"><button class="ghost small" onclick="openSession(\'' + esc(s.id) + '\')">Open</button></td></tr>';
       };
       var head = '<thead><tr><th>Date</th><th>Session</th><th>Status</th><th style="text-align:right">Registered</th><th></th></tr></thead>';
@@ -662,31 +809,103 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       api('generateTerm', $('#tmS').value, $('#tmC').value, $('#tmI').value, $('#tmT').value).then(function (m) { toast(m.length + ' dates created'); UI.plan = false; refresh(); }).catch(fail);
     }
     function newSession(pre) {
-      EDIT = Object.assign({ format: 'Doctor Talk', number: String(nextNumber()), status: 'Planned', time: '8:00 PM', audience: 'All students', regOpen: 'no', feedbackOpen: 'no' }, pre || {});
+      var defFmt = listNames(adminLists(), 'formats', 'public')[0] || 'Doctor Talk';
+      EDIT = Object.assign({ format: defFmt, number: String(nextNumber()), status: 'Planned', time: '8:00 PM', audience: 'All students', regOpen: 'no', feedbackOpen: 'no', coSpeakers: '[]', leadPart: '', collab: '' }, pre || {});
       sessionEditor();
     }
     function editSession(id) { EDIT = Object.assign({}, byId(D.sessions, id)); sessionEditor(); }
     function sessionEditor() {
-      var s = EDIT;
+      var s = EDIT, lists = adminLists();
+      var curAreas = splitAreas(s.track);
+      var fmtOpts = listNames(lists, 'formats', 'admin', s.format);
+      var areaOpts = listNames(lists, 'areas', 'admin', curAreas);
+      var audOpts = ['All students'].concat(listNames(lists, 'years', 'admin')).concat(listNames(lists, 'courses', 'admin'));
+      if (s.audience && audOpts.indexOf(s.audience) < 0) audOpts.push(s.audience);
+      var coArr = coList(s).map(function (c) { return Object.assign({}, c); });
       var inp = function (n, l, type, ph) { return '<div><label for="e_' + n + '">' + l + '</label><input type="' + (type || 'text') + '" id="e_' + n + '" name="' + n + '" value="' + esc(s[n]) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + '></div>'; };
       var sel = function (n, l, opts) { return '<div><label for="e_' + n + '">' + l + '</label><select id="e_' + n + '" name="' + n + '">' + opts.map(function (o) { var v = Array.isArray(o) ? o[0] : o, t = Array.isArray(o) ? o[1] : o; return '<option value="' + esc(v) + '"' + (String(s[n] || '') === String(v) ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select></div>'; };
+      var spOptsHtml = function (selId) {
+        return '<option value="">Choose from the speaker list…</option>' + D.speakers.map(function (sp) {
+          return '<option value="' + esc(sp.id) + '"' + (sp.id === selId ? ' selected' : '') + '>' + esc(sp.name) + ' (' + esc(sp.status) + ')</option>';
+        }).join('');
+      };
       $('#modal').innerHTML = '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="eh"><form class="card" id="seForm" novalidate>' +
         '<div style="display:flex;justify-content:space-between;align-items:center"><h2 id="eh" style="margin:0">' + (s.id ? 'Edit session' : 'New session') + '</h2><button type="button" class="ghost small" onclick="closeModal()">Close</button></div>' +
-        '<div class="formgrid">' + inp('number', 'Event number', 'number') + sel('format', 'Format', FORMATS) + sel('status', 'Status', STATUSES) + '</div>' +
+        '<div class="formgrid">' + inp('number', 'Event number', 'number') + sel('format', 'Format', fmtOpts) + sel('status', 'Status', STATUSES) + '</div>' +
         '<p class="hint" style="margin:-6px 0 0" id="lblPrev"></p>' +
         '<div><label for="e_title">Title</label><input type="text" id="e_title" name="title" value="' + esc(s.title) + '"></div>' +
-        '<div class="formgrid">' + sel('track', 'Area', [['', '–']].concat(TRACKS.map(function (x) { return [x, trackName(x)]; }))) + sel('audience', 'Who it is for', ['All students'].concat(YEARS).concat(COURSES)) + '</div>' +
+        '<div><span class="lbl">Area <span class="opt">(tick all that apply)</span></span><div class="chkgrid">' + areaOpts.map(function (a) {
+          var on = curAreas.indexOf(a) >= 0;
+          return '<label class="chkitem"><input type="checkbox" name="track" value="' + esc(a) + '"' + (on ? ' checked' : '') + '><span>' + esc(trackName(a)) + '</span></label>';
+        }).join('') + '</div></div>' +
+        sel('audience', 'Who it is for', audOpts) +
         '<div class="formgrid">' + inp('date', 'Date', 'date') + inp('time', 'Time (IST)', 'text', '8:00 PM') + '</div>' +
-        '<div><label for="spPick">Speaker</label><select id="spPick"><option value="">Choose from the speaker list…</option>' + D.speakers.map(function (sp) { return '<option value="' + esc(sp.id) + '"' + (sp.id === s.speakerId ? ' selected' : '') + '>' + esc(sp.name) + ' (' + esc(sp.status) + ')</option>'; }).join('') + '</select></div>' +
+        '<div class="subbox"><div style="display:flex;justify-content:space-between;align-items:center"><b id="leadHd" style="font-size:.95rem">Speaker</b><span class="hint" id="fmtSpkHint"></span></div>' +
+        '<div><label for="spPick">Pick from list</label><select id="spPick">' + spOptsHtml(s.speakerId) + '</select></div>' +
         '<div class="formgrid">' + inp('speakerName', 'Name on poster') + inp('speakerCreds', 'Qualifications') + '</div>' +
-        '<div><label for="e_speakerRole">Role lines <span class="opt">(separate lines with ;)</span></label><input type="text" id="e_speakerRole" name="speakerRole" value="' + esc(s.speakerRole) + '"></div>' +
+        '<div class="formgrid"><div><label for="e_speakerRole">Role lines <span class="opt">(separate lines with ;)</span></label><input type="text" id="e_speakerRole" name="speakerRole" value="' + esc(s.speakerRole) + '"></div>' +
+        '<div id="leadPartWrap"><label for="e_leadPart">Role in session <span class="opt">(optional)</span></label><input type="text" id="e_leadPart" name="leadPart" list="spParts" placeholder="e.g. Moderator, Co-presenter" value="' + esc(s.leadPart) + '"></div></div>' +
+        '<datalist id="spParts"><option value="Speaker"><option value="Moderator"><option value="Panellist"><option value="Co-presenter"></datalist>' +
+        '<div id="coWrap" style="display:none"><div id="coList" style="display:flex;flex-direction:column;gap:10px"></div>' +
+        '<div class="actions" style="margin-top:8px"><button type="button" class="ghost small" id="addCo">+ Add speaker</button></div></div>' +
+        '<div id="collabWrap"><label for="e_collab">In collaboration with <span class="opt">(optional)</span></label><input type="text" id="e_collab" name="collab" placeholder="e.g. Dept. of Physiotherapy, X University" value="' + esc(s.collab) + '"></div></div>' +
         inp('zoomLink', 'Zoom link', 'url', 'https://') +
         '<div><label for="e_notes">Notes</label><textarea id="e_notes" name="notes">' + esc(s.notes) + '</textarea></div>' +
         '<div class="actions"><button>Save</button>' + (s.id && D.role === 'super' ? '<button type="button" class="danger" onclick="delSession(\'' + esc(s.id) + '\')">Delete session</button>' : '') + '</div></form></div>';
-      var f = $('#seForm');
-      var F = f.elements;
-      var prev = function () { $('#lblPrev').textContent = 'Shows as: ' + eventLabel({ number: F.number.value, format: F.format.value }); };
-      F.number.oninput = prev; F.format.onchange = prev; prev();
+
+      var f = $('#seForm'), F = f.elements;
+      var syncCoFromDom = function () {
+        $all('.co-row', $('#coList')).forEach(function (row, idx) {
+          var c = coArr[idx]; if (!c) return;
+          c.speakerId = row.querySelector('.co-pick').value;
+          c.name = row.querySelector('.co-name').value;
+          c.creds = row.querySelector('.co-creds').value;
+          c.role = row.querySelector('.co-role').value;
+          c.part = row.querySelector('.co-part').value;
+        });
+      };
+      var renderCo = function () {
+        var meta = formatMeta(lists, F.format.value);
+        var multi = meta.max > 1 || coArr.length > 0;
+        $('#leadHd').textContent = multi ? 'Lead speaker' : 'Speaker';
+        $('#leadPartWrap').style.display = multi || F.leadPart.value ? '' : 'none';
+        $('#coWrap').style.display = multi ? '' : 'none';
+        $('#fmtSpkHint').textContent = (meta.min === meta.max ? meta.min + ' speaker' + (meta.min > 1 ? 's' : '') : meta.min + '–' + meta.max + ' speakers');
+        $('#addCo').style.display = (coArr.length + 1 < Math.max(meta.max, 2) && coArr.length < 7) ? '' : 'none';
+        $('#coList').innerHTML = coArr.map(function (c, i) {
+          return '<div class="subbox co-row" style="background:#fff"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:.88rem">Speaker ' + (i + 2) + '</b>' +
+            '<button type="button" class="danger small co-del" data-i="' + i + '">Remove</button></div>' +
+            '<div><label>Pick from list</label><select class="co-pick">' + spOptsHtml(c.speakerId) + '</select></div>' +
+            '<div class="formgrid"><div><label>Name on poster</label><input type="text" class="co-name" value="' + esc(c.name) + '"></div>' +
+            '<div><label>Qualifications</label><input type="text" class="co-creds" value="' + esc(c.creds) + '"></div></div>' +
+            '<div class="formgrid"><div><label>Role lines <span class="opt">(; separated)</span></label><input type="text" class="co-role" value="' + esc(c.role) + '"></div>' +
+            '<div><label>Role in session</label><input type="text" class="co-part" list="spParts" placeholder="e.g. Panellist, Moderator" value="' + esc(c.part) + '"></div></div></div>';
+        }).join('');
+        $all('.co-pick', $('#coList')).forEach(function (selEl, idx) {
+          selEl.onchange = function () {
+            var sp = byId(D.speakers, this.value), row = selEl.closest('.co-row');
+            if (!sp) { coArr[idx].speakerId = ''; return; }
+            coArr[idx].speakerId = sp.id;
+            row.querySelector('.co-name').value = sp.name;
+            row.querySelector('.co-creds').value = sp.credentials || '';
+            row.querySelector('.co-role').value = [sp.designation, sp.institution, sp.city].filter(Boolean).join(', ');
+          };
+        });
+        $all('.co-del', $('#coList')).forEach(function (btn) {
+          btn.onclick = function () { syncCoFromDom(); coArr.splice(parseInt(btn.dataset.i, 10), 1); renderCo(); };
+        });
+      };
+      var updateLblPrev = function () {
+        var meta = formatMeta(lists, F.format.value);
+        $('#lblPrev').textContent = 'Shows as: ' + eventLabel({ number: F.number.value, format: F.format.value }) + (meta.desc ? ' — ' + meta.desc : '');
+      };
+      var prev = function () { updateLblPrev(); syncCoFromDom(); renderCo(); };
+      F.number.oninput = updateLblPrev;
+      F.format.onchange = prev;
+      $('#addCo').onclick = function () { syncCoFromDom(); coArr.push({ speakerId: '', name: '', creds: '', role: '', part: 'Panellist' }); renderCo(); };
+      renderCo();
+      updateLblPrev();
+
       $('#spPick').onchange = function () {
         var sp = byId(D.speakers, this.value); if (!sp) return;
         s.speakerId = sp.id;
@@ -696,13 +915,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       };
       f.onsubmit = function (e) {
         e.preventDefault();
-        ['number', 'format', 'status', 'title', 'track', 'audience', 'date', 'time', 'speakerName', 'speakerCreds', 'speakerRole', 'zoomLink', 'notes'].forEach(function (k) { s[k] = F[k].value; });
+        syncCoFromDom();
+        ['number', 'format', 'status', 'title', 'audience', 'date', 'time', 'speakerName', 'speakerCreds', 'speakerRole', 'leadPart', 'collab', 'zoomLink', 'notes'].forEach(function (k) { s[k] = F[k].value; });
+        s.track = checkedValues(f, 'track').join(' | ');
+        s.coSpeakers = coArr.filter(function (c) { return String(c.name || '').trim(); });
         if (!$('#spPick').value && s.speakerId && s.speakerName !== (byId(D.speakers, s.speakerId) || {}).name) s.speakerId = '';
+        var lim = formatMeta(lists, s.format), totalSp = (String(s.speakerName || '').trim() ? 1 : 0) + s.coSpeakers.length;
+        if (lim.min > 1 && totalSp > 0 && totalSp < lim.min && !confirm(s.format + ' usually has at least ' + lim.min + ' speakers; this one has ' + totalSp + '. Save anyway?')) return;
         var btn = f.querySelector('button[type=submit],button:not([type])'); btn.disabled = true;
         api('saveSession', s).then(function (saved) {
           toast('Session saved'); closeModal();
-          if (s.speakerId) { var sp = byId(D.speakers, s.speakerId); if (sp && (sp.status === 'Submitted' || sp.status === 'Invited')) api('saveSpeaker', { id: sp.id, status: 'Confirmed' }); }
-          return api('getAdminData').then(function (d) { D = d; go('sessions', saved.id); });
+          var spIds = [s.speakerId].concat(s.coSpeakers.map(function (c) { return c.speakerId; })).filter(Boolean);
+          var updates = spIds.map(function (spId) {
+            var sp = byId(D.speakers, spId);
+            return (sp && (sp.status === 'Submitted' || sp.status === 'Invited')) ? api('saveSpeaker', { id: sp.id, status: 'Confirmed' }) : null;
+          }).filter(Boolean);
+          return Promise.all(updates).then(function () { return api('getAdminData'); }).then(function (d) { D = d; go('sessions', saved.id); });
         }).catch(function (e2) { btn.disabled = false; fail(e2); });
       };
     }
@@ -711,15 +939,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     function sessionPage(s) {
       if (!s) { SEL = null; return VIEWS.sessions(); }
       var st = stats(s), ss = steps(s), qs = qGroups(s), sid = esc(s.id);
-      var sp = s.speakerId ? byId(D.speakers, s.speakerId) : null;
-      var hasPhoto = !!(s.speakerPhotoId || (sp && sp.photoId)), hasBio = !!(s.speakerBio || (sp && sp.bio));
+      var spList = sessionSpeakers(s), areas = areaDisplay(s.track);
       var nextStage = null;
       STAGES.forEach(function (g) { if (nextStage === null && ss.some(function (x) { return stageOf(x.at) === g[0] && !x.done; })) nextStage = g[0]; });
-      var stagesHtml = STAGES.map(function (g, i) {
+      var stagesHtml = STAGES.map(function (g) {
         var items = ss.filter(function (x) { return stageOf(x.at) === g[0]; });
         var allDone = items.every(function (x) { return x.done; });
         var dueDate = s.date ? shortDate(addDays(s.date, g[0])) : '';
-        return '<li class="stage"><span class="dot ' + (allDone ? 'done' : g[0] === nextStage ? 'now' : 'later') + '" aria-hidden="true">' + (allDone ? TICK : i + 1) + '</span><div class="body">' +
+        return '<li class="stage"><span class="dot ' + (allDone ? 'done' : g[0] === nextStage ? 'now' : 'later') + '" aria-hidden="true">' + (allDone ? TICK : STAGES.indexOf(g) + 1) + '</span><div class="body">' +
           '<h3>' + g[1] + ' <small>' + esc(dueDate) + '</small>' + (g[0] === nextStage && !allDone ? pill('Next', 'amber') : '') + '</h3><ul class="plain">' +
           items.map(function (x) {
             return '<li class="' + (x.done ? 'done' : '') + '"><button class="tick' + (x.done ? ' on' : '') + '" aria-pressed="' + x.done + '" aria-label="Mark done: ' + esc(x.label) + '" onclick="markStep(\'' + sid + '\',\'' + x.id + '\',' + !x.done + ')">' + (x.done ? TICK : '') + '</button>' +
@@ -727,7 +954,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           }).join('') + '</ul></div></li>';
       }).join('');
       var shownQ = UI.allQ ? qs : qs.slice(0, 8);
-      var qHtml = qs.length ? '<ul class="plain">' + shownQ.map(function (q, i) {
+      var qHtml = qs.length ? '<ul class="plain">' + shownQ.map(function (q) {
         var idx = qs.indexOf(q);
         return '<li class="q' + (q.hidden ? ' hid' : '') + '"><span class="t">' + esc(q.text) + '</span>' + (q.count > 1 ? '<span class="hint">×' + q.count + '</span>' : '') +
           (q.pick ? pill('Highlighted', 'teal') : q.hidden ? pill('Hidden') : '') + '<span class="actions" style="flex-wrap:nowrap">' +
@@ -735,9 +962,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             q.pick ? '<button class="ghost small" onclick="qState(\'' + sid + '\',' + idx + ',\'\')">Unhighlight</button>' :
               '<button class="ghost small" onclick="qState(\'' + sid + '\',' + idx + ',\'pick\')">Highlight</button><button class="ghost small" onclick="qState(\'' + sid + '\',' + idx + ',\'hidden\')">Hide</button>') + '</span></li>';
       }).join('') + '</ul>' + (qs.length > 8 ? '<button class="link" style="margin-top:8px" onclick="UI.allQ=!UI.allQ;redraw()">' + (UI.allQ ? 'Show fewer' : 'See all ' + qs.length) + '</button>' : '') : '<p class="muted" style="margin:0">No questions yet. They come in with registrations.</p>';
-      var bl = briefUrl(s);
-      view.innerHTML = '<header class="ph"><div><p class="hint" style="margin:0 0 4px"><button class="link" onclick="go(\'sessions\')">Sessions</button> / ' + esc(eventLabel(s)) + '</p><h1>' + esc(s.title || 'Untitled session') + '</h1>' +
-        '<p class="muted" style="margin:6px 0 0">' + esc(s.speakerName || 'Speaker not set') + ' · ' + esc(prettyDate(s.date, true) || 'No date') + ' · ' + esc(s.time) + ' IST</p></div>' +
+
+      var speakersCardHtml = '<section class="card stack" style="gap:12px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">' + (spList.length > 1 ? 'Speakers (' + spList.length + ')' : 'Speaker') + '</h2>' + (String(s.checklist || '').indexOf('brief') >= 0 ? pill('Page sent', 'teal') : pill('Page not sent', 'amber')) + '</div>' +
+        spList.map(function (sp, i) {
+          var hp = !!speakerPhotoId(sp), hb = speakerHasBio(sp), spLink = briefUrl(s, sp.token);
+          return '<div' + (i > 0 ? ' style="padding-top:10px;border-top:1px solid var(--line-2)"' : '') + '>' +
+            '<div><b>' + esc(sp.name || 'Not set') + '</b>' + (sp.part ? ' ' + pill(sp.part) : '') + '<div class="hint">' + esc([sp.creds, sp.role].filter(Boolean).join(' · ')) + '</div></div>' +
+            '<ul class="plain stack" style="gap:4px;font-size:.86rem;margin:8px 0"><li style="display:flex;justify-content:space-between"><span>Photo</span>' + (hp ? '<b style="color:var(--teal)">Received</b>' : '<span class="muted">Not yet</span>') + '</li>' +
+            '<li style="display:flex;justify-content:space-between"><span>Bio</span>' + (hb ? '<b style="color:var(--teal)">Received</b>' : '<span class="muted">Not yet</span>') + '</li>' +
+            (i === 0 ? '<li style="display:flex;justify-content:space-between"><span>Slides link</span>' + (s.slidesUrl ? '<b style="color:var(--teal)">Received</b>' : '<span class="muted">After the session</span>') + '</li>' : '') + '</ul>' +
+            '<div class="actions"><button class="small" onclick="captionFor(\'' + sid + '\',\'brief\',' + i + ')">Send page on WhatsApp</button>' +
+            (spLink ? '<button class="ghost small" data-copy="' + esc(spLink) + '" onclick="copy(this.dataset.copy)">Copy link</button><a class="btn ghost small" target="_blank" rel="noopener" href="' + esc(spLink) + '">Preview</a>' : '') + '</div></div>';
+        }).join('') +
+        (s.collab ? '<div class="hint" style="padding-top:8px;border-top:1px solid var(--line-2)">In collaboration with <b>' + esc(s.collab) + '</b></div>' : '') + '</section>';
+
+      var photoInputsHtml = spList.length > 1 ? spList.map(function (sp, i) {
+        return '<div><label for="stPhoto_' + i + '">Photo: ' + esc(sp.name || ('Speaker ' + (i + 1))) + '</label><input type="file" id="stPhoto_' + i + '" class="stPhoto" data-idx="' + i + '" accept="image/*" style="height:auto;padding:8px"></div>';
+      }).join('') : '<div><label for="stPhoto_0">Speaker photo</label><input type="file" id="stPhoto_0" class="stPhoto" data-idx="0" accept="image/*" style="height:auto;padding:8px"></div>';
+
+      view.innerHTML = '<header class="ph"><div><p class="hint" style="margin:0 0 4px"><button class="link" onclick="go(\'sessions\')">Sessions</button> / ' + esc(eventLabel(s)) + (areas ? ' · ' + esc(areas) : '') + '</p><h1>' + esc(s.title || 'Untitled session') + '</h1>' +
+        '<p class="muted" style="margin:6px 0 0">' + esc(speakerNamesText(s) || 'Speaker not set') + ' · ' + esc(prettyDate(s.date, true) || 'No date') + ' · ' + esc(s.time) + ' IST</p>' +
+        (s.collab ? '<p class="hint" style="margin:4px 0 0">In collaboration with ' + esc(s.collab) + '</p>' : '') + '</div>' +
         '<div class="actions">' + statusPill(s) + '<button class="ghost" onclick="editSession(\'' + sid + '\')">Edit details</button></div></header>' +
         '<div class="kgrid"><div class="kpi"><span class="k">Registered</span><b>' + st.regs.length + '</b></div><div class="kpi"><span class="k">Questions in</span><b>' + qs.length + '</b></div>' +
         '<div class="kpi"><span class="k">Registration</span><b class="s" style="color:' + (s.regOpen === 'yes' ? 'var(--teal)' : 'var(--muted)') + '">' + (s.regOpen === 'yes' ? 'Open' : 'Closed') + '</b><button class="link" style="font-size:.82rem" onclick="setField(\'' + sid + '\',\'regOpen\',\'' + (s.regOpen === 'yes' ? 'no' : 'yes') + '\')">' + (s.regOpen === 'yes' ? 'Close' : 'Open now') + '</button></div>' +
@@ -749,23 +994,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<div class="formgrid"><div><label for="a_peak">Joined (peak)</label><input type="number" id="a_peak" name="peak" value="' + esc(s.peak) + '"></div><div><label for="a_end">Stayed to the end</label><input type="number" id="a_end" name="endCount" value="' + esc(s.endCount) + '"></div><div><label for="a_q">Questions asked live</label><input type="number" id="a_q" name="questions" value="' + esc(s.questions) + '"></div></div>' +
         '<div class="formgrid"><div><label for="a_rec">Recording link</label><input type="url" id="a_rec" name="recordingUrl" placeholder="https://" value="' + esc(s.recordingUrl) + '"></div><div><label for="a_sl">Slides link</label><input type="url" id="a_sl" name="slidesUrl" placeholder="https://" value="' + esc(s.slidesUrl) + '"></div></div>' +
         '<div class="actions"><button>Save</button>' + (s.status !== 'Done' ? '<button type="button" class="ghost" onclick="saveAfter(true)">Save and mark as done</button>' : '') + '</div></form>' +
-        '</div><div class="c2">' +
-        '<section class="card stack" style="gap:12px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Speaker</h2>' + (String(s.checklist || '').indexOf('brief') >= 0 ? pill('Page sent', 'teal') : pill('Page not sent', 'amber')) + '</div>' +
-        '<div><b>' + esc(s.speakerName || 'Not set') + '</b><div class="hint">' + esc([s.speakerCreds, s.speakerRole].filter(Boolean).join(' · ')) + '</div></div>' +
-        '<ul class="plain stack" style="gap:6px;font-size:.9rem"><li style="display:flex;justify-content:space-between"><span>Photo</span>' + (hasPhoto ? '<b style="color:var(--teal)">Received</b>' : '<span class="muted">Not yet</span>') + '</li>' +
-        '<li style="display:flex;justify-content:space-between"><span>Bio</span>' + (hasBio ? '<b style="color:var(--teal)">Received</b>' : '<span class="muted">Not yet</span>') + '</li>' +
-        '<li style="display:flex;justify-content:space-between"><span>Slides link</span>' + (s.slidesUrl ? '<b style="color:var(--teal)">Received</b>' : '<span class="muted">After the session</span>') + '</li></ul>' +
-        '<div class="actions"><button onclick="captionFor(\'' + sid + '\',\'brief\')">Send page on WhatsApp</button>' + (bl ? '<button class="ghost" data-copy="' + esc(bl) + '" onclick="copy(this.dataset.copy)">Copy link</button><a class="btn ghost" target="_blank" rel="noopener" href="' + esc(bl) + '">Preview</a>' : '') + '</div></section>' +
+        '</div><div class="c2">' + speakersCardHtml +
         '<section class="card stack" id="posterCard" style="gap:12px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Poster</h2><button class="ghost small" id="dlPng">Download PNG</button></div>' +
         '<canvas id="poster" width="1080" height="1350" role="img" aria-label="Poster preview"></canvas>' +
-        '<div><label for="stPhoto">Speaker photo</label><input type="file" id="stPhoto" accept="image/*" style="height:auto;padding:8px"><p class="hint" id="photoNote" style="margin:6px 0 0"></p></div>' +
+        photoInputsHtml + '<p class="hint" id="photoNote" style="margin:0"></p>' +
         '<div><label for="stReg">Registration text on poster</label><input type="text" id="stReg" placeholder="Short link, e.g. bit.ly/…" value="' + esc(STUDIO.regText) + '"><p class="hint" style="margin:6px 0 0">The QR code always opens this session’s registration form.</p></div>' +
         '<button class="ghost" id="drivePng">Save to Drive</button><div id="pngOut"></div></section></div></div>';
 
       $('#afterCard').onsubmit = function (e) { e.preventDefault(); saveAfter(false); };
       STUDIO.sessionId = s.id;
       $('#stReg').oninput = function () { STUDIO.regText = this.value; drawPoster(s); };
-      $('#stPhoto').onchange = function () { readImage(this.files[0], 1200).then(function (p) { return loadImg(p.dataUrl); }).then(function (img) { STUDIO.photo = img; STUDIO.photoFor = s.id; drawPoster(s); }).catch(fail); };
+      $all('.stPhoto').forEach(function (inp) {
+        inp.onchange = function () {
+          var idx = parseInt(inp.dataset.idx, 10);
+          readImage(this.files[0], 1200).then(function (p) { return loadImg(p.dataUrl); }).then(function (img) {
+            STUDIO.photos[idx] = img; drawPoster(s);
+          }).catch(fail);
+        };
+      });
       $('#dlPng').onclick = function () {
         var data = $('#poster').toDataURL('image/png');
         var a = document.createElement('a'); a.href = data; a.download = posterName(s); document.body.appendChild(a); a.click(); a.remove();
@@ -798,22 +1044,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     function posterName(s) { return ((s.number ? ordinal(s.number) + '-Event-' : '') + (s.format || 'session') + '-' + (s.date || '')).replace(/[^\w-]+/g, '-') + '.png'; }
     function loadImg(src) { return new Promise(function (res, rej) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = rej; i.src = src; }); }
     function prepareImages(s) {
-      var jobs = [];
+      var jobs = [], spList = sessionSpeakers(s);
+      var key = s.id + '|' + spList.map(speakerPhotoId).join(',');
       if (!STUDIO.logo && D.config.logoId) jobs.push(api('getImageData', D.config.logoId).then(loadImg).then(function (i) { STUDIO.logo = i; }).catch(function () {}));
-      var sp = s.speakerId ? byId(D.speakers, s.speakerId) : null;
-      var photoId = s.speakerPhotoId || (sp && sp.photoId);
-      if (STUDIO.photoFor !== s.id) {
-        STUDIO.photo = null;
-        if (photoId) {
-          $('#photoNote').textContent = 'Loading the speaker’s photo…';
-          jobs.push(api('getImageData', photoId).then(loadImg).then(function (i) { STUDIO.photo = i; STUDIO.photoFor = s.id; $('#photoNote').textContent = 'Using the speaker’s photo. Choose a file to replace it.'; })
-            .catch(function () { $('#photoNote').textContent = 'Could not load the stored photo; choose a file.'; }));
-        } else $('#photoNote').textContent = 'No photo yet. Ask the speaker to add one on their page, or choose a file.';
+      if (STUDIO.photoKey !== key) {
+        STUDIO.photos = {}; STUDIO.photoKey = key;
+        var need = spList.map(function (sp, idx) { return { idx: idx, id: speakerPhotoId(sp) }; }).filter(function (x) { return !!x.id; });
+        if (need.length) {
+          $('#photoNote').textContent = 'Loading speaker photo' + (need.length > 1 ? 's' : '') + '…';
+          need.forEach(function (x) {
+            jobs.push(api('getImageData', x.id).then(loadImg).then(function (img) { STUDIO.photos[x.idx] = img; }).catch(function () {}));
+          });
+          Promise.all(jobs).then(function () {
+            var loaded = Object.keys(STUDIO.photos).length;
+            if ($('#photoNote')) $('#photoNote').textContent = loaded ? 'Using stored photo' + (loaded > 1 ? 's' : '') + '. Choose a file to replace.' : 'Could not load stored photo; choose a file.';
+          });
+        } else if ($('#photoNote')) {
+          $('#photoNote').textContent = 'No photo yet. Ask the speaker to add one on their page, or choose a file.';
+        }
       }
       return Promise.all(jobs);
     }
 
-    // Poster in the style of the 15th Doctor Talk: cream, navy and gold, photo on the right in a gold arc.
     var NAVY = '#142a5c', GOLD = '#c39a3c', CREAM = '#fbf8f1', INK = '#1c2230';
     function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
     function fitFont(ctx, text, maxW, size, weight, family) {
@@ -831,92 +1083,43 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       for (; size >= (minSize || 22); size -= 2) { ctx.font = weight + ' ' + size + 'px ' + family; lines = wrap(ctx, text, maxW); if (lines.length <= maxLines) return { lines: lines, size: size }; }
       return { lines: lines.slice(0, maxLines), size: size + 2 };
     }
-    function drawPoster(s) {
-      var c = $('#poster'); if (!c) return;
-      var ctx = c.getContext('2d'), W = 1080, H = 1350, SERIF = 'Georgia, "Times New Roman", serif', SANS = 'Arial, Helvetica, sans-serif';
-      ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, H);
-      ctx.textBaseline = 'alphabetic';
-
-      // Photo in a gold arc, top right
-      var cx = 880, cy = 330, r = 270;
+    function posterHeadingLines(fmt, singleLine) {
+      if (fmt === 'Doctor Talk') return singleLine ? ['Doctor Talk'] : ['Medical &', 'Allied Health', 'Students', 'Programme'];
+      if (fmt === 'Clinical Masterclass') return singleLine ? ['Clinical Masterclass'] : ['Clinical', 'Masterclass'];
+      if (fmt === 'Expert Panel') return singleLine ? ['Expert Panel'] : ['Expert', 'Panel'];
+      if (singleLine) return [fmt || 'Session'];
+      var words = String(fmt || 'Session').split(/\s+/);
+      if (words.length <= 2) return words;
+      var mid = Math.ceil(words.length / 2);
+      return [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
+    }
+    function drawAvatar(ctx, img, cx, cy, r, SANS, label) {
       ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
-      if (STUDIO.photo) {
-        var im = STUDIO.photo, k = Math.max((2 * r) / im.width, (2 * r) / im.height);
-        ctx.drawImage(im, cx - im.width * k / 2, cy - r - 10, im.width * k, im.height * k);
+      if (img) {
+        var k = Math.max((2 * r) / img.width, (2 * r) / img.height);
+        ctx.drawImage(img, cx - img.width * k / 2, cy - img.height * k / 2, img.width * k, img.height * k);
       } else {
         ctx.fillStyle = '#e8e1cf'; ctx.fillRect(cx - r, cy - r, 2 * r, 2 * r);
-        ctx.fillStyle = '#9a8f74'; ctx.font = '600 30px ' + SANS; ctx.textAlign = 'center'; ctx.fillText('Speaker photo', cx - 60, cy);
+        ctx.fillStyle = '#9a8f74'; ctx.font = '600 ' + Math.max(16, Math.round(r * 0.2)) + 'px ' + SANS;
+        ctx.textAlign = 'center'; ctx.fillText(label || 'Photo', cx, cy + 6);
       }
       ctx.restore();
-      ctx.lineWidth = 16; ctx.strokeStyle = GOLD; ctx.beginPath(); ctx.arc(cx, cy, r + 8, Math.PI * 0.55, Math.PI * 1.45, false); ctx.stroke();
-      ctx.lineWidth = 6; ctx.strokeStyle = NAVY; ctx.beginPath(); ctx.arc(cx, cy, r + 22, Math.PI * 0.6, Math.PI * 1.4, false); ctx.stroke();
-
-      // Logo
-      if (STUDIO.logo) { var lk = 120 / Math.max(STUDIO.logo.width, STUDIO.logo.height); ctx.drawImage(STUDIO.logo, 56, 36, STUDIO.logo.width * lk, STUDIO.logo.height * lk); }
-
-      // Series pill
-      var series = eventLabel(s);
-      ctx.textAlign = 'center';
-      var HX = 300; // centre of the left column
-      var pf = fitFont(ctx, series, 400, 42, '700', SERIF);
-      var pw = Math.min(460, ctx.measureText(series).width + 70);
-      rr(ctx, HX - pw / 2, 160, pw, 68, 34); ctx.fillStyle = NAVY; ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.font = '700 ' + pf + 'px ' + SERIF; ctx.fillText(series, HX, 208);
-      ctx.strokeStyle = GOLD; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(40, 194); ctx.lineTo(HX - pw / 2 - 10, 194); ctx.moveTo(HX + pw / 2 + 10, 194); ctx.lineTo(560, 194); ctx.stroke();
-
-      // Big heading
-      var head = s.format === 'Clinical Masterclass' ? ['Clinical', 'Masterclass'] : s.format === 'Expert Panel' ? ['Expert', 'Panel'] : ['Medical &', 'Allied Health', 'Students', 'Programme'];
-      ctx.fillStyle = NAVY;
-      var hs = Math.min.apply(null, head.map(function (h) { return fitFont(ctx, h, 480, head.length === 4 ? 72 : 92, '700', SERIF); }));
-      ctx.font = '700 ' + hs + 'px ' + SERIF;
-      var hy = head.length === 4 ? 290 : head.length === 3 ? 305 : 335;
-      head.forEach(function (h, i) { ctx.fillText(h, HX, hy + i * (hs * 0.98)); });
-      var afterHead = hy + (head.length - 1) * hs * 0.98 + 34;
-      ctx.strokeStyle = GOLD; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(60, afterHead); ctx.lineTo(560, afterHead); ctx.stroke();
-
-      // Date and time
-      var dy = afterHead + 30;
-      drawCalendar(ctx, 56, dy, 60);
-      var dayName = prettyDate(s.date, true).split(',')[0], dateText = prettyDate(s.date, false);
-      ctx.textAlign = 'left'; ctx.fillStyle = INK;
-      ctx.font = '700 32px ' + SERIF; ctx.fillText(dayName ? dayName + ',' : 'Date', 132, dy + 26);
-      fitFont(ctx, dateText || 'to be confirmed', 215, 30, '700', SERIF); ctx.fillText(dateText || 'to be confirmed', 132, dy + 64);
-      ctx.strokeStyle = NAVY; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(362, dy); ctx.lineTo(362, dy + 74); ctx.stroke();
-      drawClock(ctx, 406, dy + 37, 30);
-      ctx.fillStyle = INK; ctx.font = '700 32px ' + SERIF;
-      var t = String(s.time || '8:00 PM').replace(':', '.').toLowerCase();
-      ctx.fillText(t, 450, dy + 26); ctx.fillText('IST', 450, dy + 64);
-
-      // Speaker name bar
-      var ny = Math.max(650, dy + 104);
-      rr(ctx, 90, ny, 900, 96, 48); ctx.fillStyle = NAVY; ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
-      var name = s.speakerName || 'Speaker name';
-      var nf = fitFont(ctx, name, 820, 60, '700', SERIF); ctx.fillText(name, 540, ny + 66);
-
-      // Credentials and role
-      ctx.fillStyle = NAVY;
-      var credLines = [s.speakerCreds].concat(String(s.speakerRole || '').split(';')).map(function (x) { return String(x || '').trim(); }).filter(Boolean);
-      var cyy = ny + 136, allLines = [];
-      ctx.font = '600 30px ' + SERIF;
-      credLines.forEach(function (l) { allLines = allLines.concat(wrap(ctx, l, 900)); });
-      allLines = allLines.slice(0, 3);
-      allLines.forEach(function (l, i) { ctx.font = (i === 0 ? '700 ' : '400 ') + '30px ' + SERIF; ctx.fillText(l, 540, cyy + i * 38); });
-      var ty = cyy + allLines.length * 38 + 10;
-      ctx.strokeStyle = GOLD; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(160, ty - 14); ctx.lineTo(920, ty - 14); ctx.stroke();
-
-      // Topic
-      var boxY = ty + 31, boxH = 1140 - boxY;
+      ctx.lineWidth = Math.max(4, Math.round(r * 0.08)); ctx.strokeStyle = GOLD;
+      ctx.beginPath(); ctx.arc(cx, cy, r + ctx.lineWidth * 0.5, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = Math.max(2, Math.round(r * 0.035)); ctx.strokeStyle = NAVY;
+      ctx.beginPath(); ctx.arc(cx, cy, r + Math.max(7, Math.round(r * 0.12)), Math.PI * 0.12, Math.PI * 0.88); ctx.stroke();
+    }
+    function drawPosterFooter(ctx, s, W, H, SERIF, SANS, ty, boxTopMax) {
+      var boxY = ty + 31, boxH = Math.max(120, (boxTopMax || 1140) - boxY);
       rr(ctx, 110, boxY, 860, boxH, 26); ctx.strokeStyle = GOLD; ctx.lineWidth = 4; ctx.stroke();
       rr(ctx, 410, ty, 260, 62, 31); ctx.fillStyle = NAVY; ctx.fill();
+      ctx.textAlign = 'center';
       ctx.fillStyle = '#fff'; ctx.font = '700 38px ' + SERIF; ctx.fillText('Topic:', 540, ty + 44);
-      var fit = wrapFit(ctx, s.title || 'Topic to be announced', 780, 3, 48, '700', SERIF, 26);
+      var fit = wrapFit(ctx, s.title || 'Topic to be announced', 780, 3, 46, '700', SERIF, 24);
       ctx.fillStyle = INK; ctx.font = '700 ' + fit.size + 'px ' + SERIF;
       var lh = fit.size * 1.18, startY = boxY + 36 + (boxH - 50 - fit.lines.length * lh) / 2 + fit.size * 0.85;
       fit.lines.forEach(function (l, i) { ctx.fillText(l, 540, startY + i * lh); });
 
-      // QR + register
       var qy = 1158, link = s.id ? url('register', s.id) : '';
       ctx.fillStyle = '#fff'; rr(ctx, 120, qy, 130, 130, 10); ctx.fill(); ctx.strokeStyle = NAVY; ctx.lineWidth = 3; ctx.stroke();
       if (link && window.qrcode) {
@@ -933,10 +1136,202 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       rr(ctx, 340, qy + 86, 640, 56, 28); ctx.strokeStyle = NAVY; ctx.lineWidth = 3; ctx.stroke();
       ctx.fillStyle = NAVY; fitFont(ctx, regText, 590, 28, '600', SANS); ctx.fillText(regText, 660, qy + 123);
 
-      // Bottom band
       ctx.fillStyle = NAVY; ctx.fillRect(0, H - 22, W, 22);
       ctx.fillStyle = GOLD; ctx.fillRect(0, H - 28, W, 6);
       ctx.textAlign = 'left';
+    }
+    function drawPoster(s) {
+      var c = $('#poster'); if (!c) return;
+      var ctx = c.getContext('2d'), W = 1080, H = 1350, SERIF = 'Georgia, "Times New Roman", serif', SANS = 'Arial, Helvetica, sans-serif';
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, H);
+      ctx.textBaseline = 'alphabetic';
+
+      var spList = sessionSpeakers(s), areas = areaDisplay(s.track);
+      if (spList.length <= 1) {
+        var cx = 880, cy = 330, r = 270, ph0 = STUDIO.photos[0];
+        ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
+        if (ph0) {
+          var k = Math.max((2 * r) / ph0.width, (2 * r) / ph0.height);
+          ctx.drawImage(ph0, cx - ph0.width * k / 2, cy - r - 10, ph0.width * k, ph0.height * k);
+        } else {
+          ctx.fillStyle = '#e8e1cf'; ctx.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+          ctx.fillStyle = '#9a8f74'; ctx.font = '600 30px ' + SANS; ctx.textAlign = 'center'; ctx.fillText('Speaker photo', cx - 60, cy);
+        }
+        ctx.restore();
+        ctx.lineWidth = 16; ctx.strokeStyle = GOLD; ctx.beginPath(); ctx.arc(cx, cy, r + 8, Math.PI * 0.55, Math.PI * 1.45, false); ctx.stroke();
+        ctx.lineWidth = 6; ctx.strokeStyle = NAVY; ctx.beginPath(); ctx.arc(cx, cy, r + 22, Math.PI * 0.6, Math.PI * 1.4, false); ctx.stroke();
+
+        if (STUDIO.logo) { var lk = 120 / Math.max(STUDIO.logo.width, STUDIO.logo.height); ctx.drawImage(STUDIO.logo, 56, 36, STUDIO.logo.width * lk, STUDIO.logo.height * lk); }
+
+        var series = eventLabel(s);
+        ctx.textAlign = 'center';
+        var HX = 300;
+        var pf = fitFont(ctx, series, 400, 42, '700', SERIF);
+        var pw = Math.min(460, ctx.measureText(series).width + 70);
+        rr(ctx, HX - pw / 2, 160, pw, 68, 34); ctx.fillStyle = NAVY; ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '700 ' + pf + 'px ' + SERIF; ctx.fillText(series, HX, 208);
+        ctx.strokeStyle = GOLD; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(40, 194); ctx.lineTo(HX - pw / 2 - 10, 194); ctx.moveTo(HX + pw / 2 + 10, 194); ctx.lineTo(560, 194); ctx.stroke();
+
+        var head = posterHeadingLines(s.format, false);
+        ctx.fillStyle = NAVY;
+        var hs = Math.min.apply(null, head.map(function (h) { return fitFont(ctx, h, 480, head.length === 4 ? 72 : 92, '700', SERIF); }));
+        ctx.font = '700 ' + hs + 'px ' + SERIF;
+        var hy = head.length === 4 ? 290 : head.length === 3 ? 305 : head.length === 1 ? 350 : 335;
+        head.forEach(function (h, i) { ctx.fillText(h, HX, hy + i * (hs * 0.98)); });
+        var afterHead = hy + (head.length - 1) * hs * 0.98 + 34;
+        if (areas) {
+          ctx.fillStyle = GOLD; var af = fitFont(ctx, areas, 490, 22, '700', SANS);
+          ctx.font = '700 ' + af + 'px ' + SANS; ctx.fillText(areas.toUpperCase(), HX, afterHead + 6);
+          afterHead += 22;
+        }
+        ctx.strokeStyle = GOLD; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(60, afterHead); ctx.lineTo(560, afterHead); ctx.stroke();
+
+        var dy = afterHead + 30;
+        drawCalendar(ctx, 56, dy, 60);
+        var dayName = prettyDate(s.date, true).split(',')[0], dateText = prettyDate(s.date, false);
+        ctx.textAlign = 'left'; ctx.fillStyle = INK;
+        ctx.font = '700 32px ' + SERIF; ctx.fillText(dayName ? dayName + ',' : 'Date', 132, dy + 26);
+        fitFont(ctx, dateText || 'to be confirmed', 215, 30, '700', SERIF); ctx.fillText(dateText || 'to be confirmed', 132, dy + 64);
+        ctx.strokeStyle = NAVY; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(362, dy); ctx.lineTo(362, dy + 74); ctx.stroke();
+        drawClock(ctx, 406, dy + 37, 30);
+        ctx.fillStyle = INK; ctx.font = '700 32px ' + SERIF;
+        var t = String(s.time || '8:00 PM').replace(':', '.').toLowerCase();
+        ctx.fillText(t, 450, dy + 26); ctx.fillText('IST', 450, dy + 64);
+
+        var ny = Math.max(650, dy + 104);
+        rr(ctx, 90, ny, 900, 96, 48); ctx.fillStyle = NAVY; ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+        var name = s.speakerName || 'Speaker name';
+        fitFont(ctx, name, 820, 60, '700', SERIF); ctx.fillText(name, 540, ny + 66);
+
+        ctx.fillStyle = NAVY;
+        var credLines = [s.speakerCreds].concat(String(s.speakerRole || '').split(';')).map(function (x) { return String(x || '').trim(); }).filter(Boolean);
+        var cyy = ny + 136, allLines = [];
+        ctx.font = '600 30px ' + SERIF;
+        credLines.forEach(function (l) { allLines = allLines.concat(wrap(ctx, l, 900)); });
+        allLines = allLines.slice(0, 3);
+        allLines.forEach(function (l, i) { ctx.font = (i === 0 ? '700 ' : '400 ') + '30px ' + SERIF; ctx.fillText(l, 540, cyy + i * 38); });
+        var ty = cyy + allLines.length * 38 + 10;
+        if (s.collab) {
+          ctx.fillStyle = '#5a4a24'; fitFont(ctx, 'In collaboration with ' + s.collab, 880, 24, '600', SANS);
+          ctx.fillText('In collaboration with ' + s.collab, 540, ty + 4);
+          ty += 34;
+        }
+        ctx.strokeStyle = GOLD; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(160, ty - 14); ctx.lineTo(920, ty - 14); ctx.stroke();
+        drawPosterFooter(ctx, s, W, H, SERIF, SANS, ty, 1140);
+        return;
+      }
+
+      // Multi-speaker poster (2 to 4+ speakers)
+      if (STUDIO.logo) { var lk2 = 104 / Math.max(STUDIO.logo.width, STUDIO.logo.height); ctx.drawImage(STUDIO.logo, 48, 30, STUDIO.logo.width * lk2, STUDIO.logo.height * lk2); }
+      var series2 = eventLabel(s);
+      ctx.textAlign = 'center';
+      var pf2 = fitFont(ctx, series2, 540, 34, '700', SERIF);
+      var pw2 = Math.min(600, ctx.measureText(series2).width + 64);
+      rr(ctx, 540 - pw2 / 2, 42, pw2, 54, 27); ctx.fillStyle = NAVY; ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '700 ' + pf2 + 'px ' + SERIF; ctx.fillText(series2, 540, 80);
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(170, 69); ctx.lineTo(540 - pw2 / 2 - 14, 69); ctx.moveTo(540 + pw2 / 2 + 14, 69); ctx.lineTo(960, 69); ctx.stroke();
+
+      var headText = posterHeadingLines(s.format, true).join(' ');
+      ctx.fillStyle = NAVY;
+      var hf2 = fitFont(ctx, headText, 860, 74, '700', SERIF);
+      ctx.font = '700 ' + hf2 + 'px ' + SERIF; ctx.fillText(headText, 540, 166);
+
+      var curY = 206;
+      if (areas) {
+        ctx.fillStyle = '#7c5d19'; var af2 = fitFont(ctx, areas, 900, 23, '700', SANS);
+        ctx.font = '700 ' + af2 + 'px ' + SANS; ctx.fillText(areas, 540, curY);
+        curY += 22;
+      }
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(90, curY); ctx.lineTo(990, curY); ctx.stroke();
+
+      // Centered Date & Time strip (measured so long dates never overlap divider)
+      var dy2 = curY + 18;
+      var dName2 = prettyDate(s.date, true).split(',')[0], dTxt2 = prettyDate(s.date, false);
+      var fullDateStr = (dName2 ? dName2 + ', ' : '') + (dTxt2 || 'Date TBC');
+      var timeStr = String(s.time || '8:00 PM').replace(':', '.').toLowerCase() + ' IST';
+      var df2 = fitFont(ctx, fullDateStr, 430, 28, '700', SERIF);
+      ctx.font = '700 ' + df2 + 'px ' + SERIF;
+      var dw = ctx.measureText(fullDateStr).width;
+      ctx.font = '700 28px ' + SERIF;
+      var tw2 = ctx.measureText(timeStr).width;
+      var calW = 52, gap1 = 16, padMid = 28, clkW = 50, gap2 = 16;
+      var totalW = calW + gap1 + dw + padMid * 2 + clkW + gap2 + tw2;
+      var xStart = Math.max(70, (W - totalW) / 2);
+      drawCalendar(ctx, xStart, dy2, calW);
+      ctx.textAlign = 'left'; ctx.fillStyle = INK;
+      ctx.font = '700 ' + df2 + 'px ' + SERIF; ctx.fillText(fullDateStr, xStart + calW + gap1, dy2 + 37);
+      var divX = xStart + calW + gap1 + dw + padMid;
+      ctx.strokeStyle = NAVY; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(divX, dy2 + 4); ctx.lineTo(divX, dy2 + 54); ctx.stroke();
+      drawClock(ctx, divX + padMid + 25, dy2 + 29, 25);
+      ctx.fillStyle = INK; ctx.font = '700 28px ' + SERIF;
+      ctx.fillText(timeStr, divX + padMid + clkW + gap2, dy2 + 37);
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(90, dy2 + 70); ctx.lineTo(990, dy2 + 70); ctx.stroke();
+
+      var sy = dy2 + 96, count = spList.length;
+      var ty2 = sy;
+      if (count <= 3) {
+        var xs = count === 2 ? [290, 790] : [200, 540, 880];
+        var colW = count === 2 ? 420 : 300;
+        var rad = count === 2 ? 112 : 90;
+        var pCy = sy + rad + 4;
+        var maxBottom = pCy + rad + 48;
+        spList.forEach(function (sp, i) {
+          var sx = xs[i];
+          drawAvatar(ctx, STUDIO.photos[i], sx, pCy, rad, SANS, 'Photo');
+          var y0 = pCy + rad + 36;
+          ctx.textAlign = 'center';
+          if (sp.part) {
+            ctx.font = '700 18px ' + SANS;
+            var ptw = Math.min(colW - 20, ctx.measureText(sp.part.toUpperCase()).width + 26);
+            rr(ctx, sx - ptw / 2, y0 - 20, ptw, 26, 13); ctx.fillStyle = '#ece2c8'; ctx.fill();
+            ctx.fillStyle = NAVY; ctx.fillText(sp.part.toUpperCase(), sx, y0 - 1);
+            y0 += 32;
+          }
+          var nf = fitFont(ctx, sp.name, colW, count === 2 ? 32 : 27, '700', SERIF);
+          ctx.fillStyle = NAVY; ctx.font = '700 ' + nf + 'px ' + SERIF; ctx.fillText(sp.name, sx, y0);
+          y0 += 30;
+          var desc = [sp.creds].concat(String(sp.role || '').split(';')).map(function (x) { return String(x || '').trim(); }).filter(Boolean).join(' · ');
+          if (desc) {
+            ctx.fillStyle = INK; ctx.font = '400 ' + (count === 2 ? 22 : 19) + 'px ' + SERIF;
+            var dl = wrap(ctx, desc, colW).slice(0, 3);
+            dl.forEach(function (l, li) { ctx.fillText(l, sx, y0 + li * (count === 2 ? 27 : 23)); });
+            y0 += dl.length * (count === 2 ? 27 : 23);
+          }
+          if (y0 > maxBottom) maxBottom = y0;
+        });
+        ty2 = Math.max(maxBottom + 24, 760);
+      } else {
+        var cols = 2, rows = Math.ceil(count / 2), cellW = 450, rowH = rows <= 2 ? 190 : 140, rad4 = rows <= 2 ? 64 : 46;
+        spList.forEach(function (sp, i) {
+          var cI = i % 2, rI = Math.floor(i / 2);
+          var x0 = cI === 0 ? 70 : 560, y0 = sy + rI * rowH;
+          var ax = x0 + rad4 + 8, ay = y0 + rad4 + 8;
+          drawAvatar(ctx, STUDIO.photos[i], ax, ay, rad4, SANS, 'Photo');
+          var tx = x0 + rad4 * 2 + 30, tw = cellW - rad4 * 2 - 30, tyC = y0 + 30;
+          ctx.textAlign = 'left';
+          if (sp.part) { ctx.fillStyle = GOLD; ctx.font = '700 17px ' + SANS; ctx.fillText(sp.part.toUpperCase(), tx, tyC); tyC += 24; }
+          var nf4 = fitFont(ctx, sp.name, tw, 26, '700', SERIF);
+          ctx.fillStyle = NAVY; ctx.font = '700 ' + nf4 + 'px ' + SERIF; ctx.fillText(sp.name, tx, tyC); tyC += 26;
+          var d4 = [sp.creds].concat(String(sp.role || '').split(';')).map(function (x) { return String(x || '').trim(); }).filter(Boolean).join(' · ');
+          if (d4) {
+            ctx.fillStyle = INK; ctx.font = '400 18px ' + SERIF;
+            wrap(ctx, d4, tw).slice(0, 3).forEach(function (l, li) { ctx.fillText(l, tx, tyC + li * 22); });
+          }
+        });
+        ty2 = sy + rows * rowH + 10;
+      }
+
+      if (s.collab) {
+        ctx.textAlign = 'center'; ctx.fillStyle = '#5a4a24';
+        fitFont(ctx, 'In collaboration with ' + s.collab, 900, 24, '600', SANS);
+        ctx.fillText('In collaboration with ' + s.collab, 540, ty2);
+        ty2 += 34;
+      }
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(140, ty2 - 14); ctx.lineTo(940, ty2 - 14); ctx.stroke();
+      drawPosterFooter(ctx, s, W, H, SERIF, SANS, ty2, 1140);
     }
     function drawCalendar(ctx, x, y, s) {
       ctx.strokeStyle = NAVY; ctx.lineWidth = 4; rr(ctx, x, y + 8, s, s - 4, 8); ctx.stroke();
@@ -949,21 +1344,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - r * 0.6); ctx.moveTo(x, y); ctx.lineTo(x + r * 0.45, y + r * 0.2); ctx.stroke();
     }
 
-
     /* ---------------------------------------------------------- captions */
     function regsFor(s) { return D.registrations.filter(function (r) { return r.sessionId === s.id; }); }
     function speakerBlock(s) {
-      var lines = ['*' + (s.speakerName || 'Speaker') + '*', ''];
-      if (s.speakerCreds) lines.push(s.speakerCreds);
-      String(s.speakerRole || '').split(';').map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (l) { lines.push(l); });
-      return lines.join('\n');
+      var list = sessionSpeakers(s).filter(function (x) { return !!x.name; });
+      if (!list.length) return '*Speaker*';
+      var out = (list.length > 1 ? 'Speakers:\n' : '') + list.map(function (sp) {
+        var lines = ['*' + sp.name + '*' + (sp.part ? ' _(' + sp.part + ')_' : '')];
+        if (sp.creds) lines.push(sp.creds);
+        String(sp.role || '').split(';').map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (l) { lines.push(l); });
+        return lines.join('\n');
+      }).join('\n\n');
+      if (s.collab) out += '\n\nIn collaboration with *' + s.collab + '*';
+      return out;
     }
     function seriesName(s) { return eventLabel(s); }
-    function caption(kind, s) {
-      var date = prettyDate(s.date, true), time = (s.time || '8:00 PM') + ' IST';
+    function caption(kind, s, targetSp) {
+      var date = prettyDate(s.date, true), time = (s.time || '8:00 PM') + ' IST', areas = areaDisplay(s.track);
+      var who = speakerNamesText(s) || 'our speaker';
       switch (kind) {
         case 'announce':
-          return '*' + seriesName(s) + ':*\n🗓️ Date: ' + date + '\n🕘 Time: ' + time + '\n\n' + speakerBlock(s) +
+          return '*' + seriesName(s) + '*' + (areas ? ' · ' + areas : '') + ':\n🗓️ Date: ' + date + '\n🕘 Time: ' + time + '\n\n' + speakerBlock(s) +
             '\n\nTopic:\n*' + (s.title || '') + '*' + (s.audience && s.audience !== 'All students' ? '\nFor: ' + s.audience : '') +
             '\n\nJe sagla students aa talk ma participate karwa chahta hoi ye aa link fill kare. Your question for the speaker can be added in the form:\n' + (s.id ? url('register', s.id) : '[save the session first]') + '\n\nShukran, Wassalam.';
         case 'reminder':
@@ -977,39 +1378,46 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             '\n\n*' + seriesName(s) + '* thase, Inshallah Ta’ala,\n\n' + speakerBlock(s) + '\n\nTopic:\n*' + (s.title || '') + '*' +
             '\n\nSagla si request che ke scheduled time na 5 minute pehle webinar join kari le.\n\n' + (s.zoomLink || '[add the Zoom link in the session]') + '\n\nWassalam.';
         case 'thanks':
-          return 'Afzalusalam\n\nShukran to *' + (s.speakerName || 'our speaker') + '* for the ' + seriesName(s) + ' on *' + (s.title || '') + '*, and to every student who joined.' +
+          return 'Afzalusalam\n\nShukran to *' + who + '* for the ' + seriesName(s) + ' on *' + (s.title || '') + '*, and to every student who joined.' +
             '\n\nKey points from the session:\n1. [add point]\n2. [add point]\n3. [add point]' +
             '\n\nPlease give 1 minute of feedback. It decides what we cover next:\n' + (s.id ? url('feedback', s.id) : '') + '\n\nWassalam.';
         case 'survey':
           return 'Afzalusalam\n\n*What should the next Doctor Talks and Clinical Masterclasses cover?*\n\nAapna answers thi next term na 6 sessions decide thase. It takes 2 minutes:\n' + url('survey') +
             '\n\nYou can also send one question you wish a senior doctor would answer.\n\nShukran, Wassalam.';
         case 'invite':
-          return 'Afzalusalam Dr ___,\n\nUmoor Sehhat’s Medical and Allied Health Students Programme runs online Doctor Talks and Clinical Masterclasses for our medical, dental and allied health students. Students have asked for a session on *' + (s.title || '___') + '*.' +
+          return 'Afzalusalam Dr ___,\n\nUmoor Sehhat’s Medical and Allied Health Students Programme runs online sessions for our medical, dental and allied health students. Students have asked for a session on *' + (s.title || '___') + '*.' +
             '\n\nWould you be willing to take a 60-minute session on Zoom, on a Friday at 8:00 PM IST that suits you? Practical, case-based sessions help students most.' +
             '\n\nIf yes, this 2-minute form collects your details:\n' + url('speaker') + '\n\nShukran, Wassalam.';
         case 'brief':
-          return 'Afzalusalam ' + (s.speakerName || 'Dr ___') + ',\n\nShukran for taking the *' + seriesName(s) + '* on *' + (s.title || '') + '*, ' + date + ' at ' + time + '.' +
-            '\n\nThis is your private page for the session. It has the Zoom link, who is coming and the questions students have sent in, and you can add your photo and a short bio for the poster there:\n' + briefUrl(s) +
+          var spB = targetSp || sessionSpeakers(s)[0] || {};
+          return 'Afzalusalam ' + (spB.name || s.speakerName || 'Dr ___') + ',\n\nShukran for taking the *' + seriesName(s) + '* on *' + (s.title || '') + '*, ' + date + ' at ' + time + '.' +
+            '\n\nThis is your private page for the session. It has the Zoom link, who is coming and the questions students have sent in, and you can add your photo and a short bio for the poster there:\n' + briefUrl(s, spB.token) +
             '\n\nPlease keep the link to yourself. Shukran, Wassalam.';
         case 'speakerSummary':
+          var spS = targetSp || sessionSpeakers(s)[0] || {};
           var st = stats(s), acts = st.fb.map(function (r) { return String(r.action || '').trim(); }).filter(function (a) { return a.split(/\s+/).length >= 3; }).slice(0, 5);
-          return 'Afzalusalam ' + (s.speakerName || '') + ',\n\nShukran once again for the *' + seriesName(s) + '* on *' + (s.title || '') + '*. A short summary for you:' +
+          return 'Afzalusalam ' + (spS.name || s.speakerName || '') + ',\n\nShukran once again for the *' + seriesName(s) + '* on *' + (s.title || '') + '*. A short summary for you:' +
             '\n\n• ' + st.regs.length + ' students registered' + (s.peak ? '\n• ' + s.peak + ' joined on Zoom' + (s.endCount ? ', ' + s.endCount + ' stayed to the end' : '') : '') +
             (st.avg !== null ? '\n• Average rating ' + st.avg.toFixed(1) + '/5 from ' + st.fb.length + ' students' : '') +
             (acts.length ? '\n\nWhat students said they will do differently:\n' + acts.map(function (a) { return '• ' + a; }).join('\n') : '') +
-            (s.slidesUrl ? '' : '\n\nIf you are happy to share your slides, you can add the link on your page:\n' + briefUrl(s)) + '\n\nWassalam.';
+            (s.slidesUrl ? '' : '\n\nIf you are happy to share your slides, you can add the link on your page:\n' + briefUrl(s, spS.token)) + '\n\nWassalam.';
         case 'calendar':
           var up = D.sessions.filter(function (x) { return x.date >= today() && x.status !== 'Cancelled'; }).sort(function (a, b) { return a.date.localeCompare(b.date); });
-          return 'Afzalusalam\n\n*Medical and Allied Health Students Programme – upcoming sessions*\n\n' + up.map(function (x) { return '• ' + prettyDate(x.date, true) + ', ' + x.time + ' IST\n   *' + seriesName(x) + '*: ' + x.title + (x.speakerName ? ' – ' + x.speakerName : ''); }).join('\n\n') +
-            '\n\nRegistration links will be shared a week before each session.\n\nWassalam.';
+          return 'Afzalusalam\n\n*Medical and Allied Health Students Programme – upcoming sessions*\n\n' + up.map(function (x) {
+            var spNames = speakerNamesText(x);
+            return '• ' + prettyDate(x.date, true) + ', ' + x.time + ' IST\n   *' + seriesName(x) + '*: ' + x.title + (spNames ? ' – ' + spNames : '');
+          }).join('\n\n') + '\n\nRegistration links will be shared a week before each session.\n\nWassalam.';
       }
       return '';
     }
 
-
     /* ----------------------------------------------------------- speakers */
     VIEWS.speakers = function () {
-      var upIds = {}; upcoming().forEach(function (s) { if (s.speakerId) upIds[s.speakerId] = s; });
+      var upIds = {};
+      upcoming().forEach(function (s) {
+        if (s.speakerId) upIds[s.speakerId] = s;
+        coList(s).forEach(function (c) { if (c && c.speakerId) upIds[c.speakerId] = s; });
+      });
       var cols = [['New', function (s) { return s.status === 'Submitted'; }], ['Talking', function (s) { return s.status === 'Invited'; }],
         ['Confirmed', function (s) { return s.status === 'Confirmed' && !upIds[s.id]; }], ['Scheduled', function (s) { return !!upIds[s.id] && s.status !== 'Declined'; }]];
       var rest = D.speakers.filter(function (s) { return !cols.some(function (c) { return c[1](s); }); });
@@ -1019,7 +1427,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var btn = s.status === 'Submitted' ? '<button class="ghost small" onclick="msgSpeaker(\'' + esc(s.id) + '\')">Message</button>' :
           sess ? '<button class="ghost small" onclick="openSession(\'' + esc(sess.id) + '\')">Open</button>' : '<button class="ghost small" onclick="speakerToSession(\'' + esc(s.id) + '\')">Schedule</button>';
         return '<li class="card"><div><b style="display:block">' + esc(s.name) + '</b><span class="hint">' + esc([s.designation, s.institution, s.city].filter(Boolean).join(' · ')) + '</span></div>' +
-          (s.tracks ? '<div class="actions" style="gap:6px">' + String(s.tracks).split('|').map(function (t) { return t.trim(); }).filter(Boolean).slice(0, 3).map(function (t) { return pill(trackName(t)); }).join('') + '</div>' : '') +
+          (s.tracks ? '<div class="actions" style="gap:6px">' + splitAreas(s.tracks).slice(0, 3).map(function (t) { return pill(trackName(t)); }).join('') + '</div>' : '') +
           (meta ? '<span class="hint">' + esc(meta) + '</span>' : '') + '<div class="actions">' + btn +
           '<button class="ghost small" aria-label="Edit ' + esc(s.name) + '" onclick="editSpeaker(\'' + esc(s.id) + '\')">Edit</button></div></li>';
       };
@@ -1038,15 +1446,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (s.status === 'Submitted') api('saveSpeaker', { id: id, status: 'Invited' }).then(refresh).catch(fail);
     }
     function speakerToSession(id) {
-      var sp = byId(D.speakers, id);
-      var fmt = /case|walkthrough/i.test(sp.format) ? 'Clinical Masterclass' : /panel/i.test(sp.format) ? 'Expert Panel' : 'Doctor Talk';
-      newSession({ format: fmt, title: sp.topicTitle, track: (sp.tracks || '').split('|')[0].trim(), speakerId: sp.id, speakerName: sp.name, speakerCreds: sp.credentials, speakerRole: [sp.designation, sp.institution, sp.city].filter(Boolean).join(', ') });
+      var sp = byId(D.speakers, id), fmts = listNames(adminLists(), 'formats', 'admin');
+      var fmt = fmts.filter(function (x) { return x.toLowerCase() === String(sp.format || '').toLowerCase(); })[0];
+      if (!fmt) fmt = /case|walkthrough/i.test(sp.format) ? 'Clinical Masterclass' : /panel/i.test(sp.format) ? 'Expert Panel' : (fmts[0] || 'Doctor Talk');
+      newSession({ format: fmt, title: sp.topicTitle, track: sp.tracks || '', speakerId: sp.id, speakerName: sp.name, speakerCreds: sp.credentials, speakerRole: [sp.designation, sp.institution, sp.city].filter(Boolean).join(', ') });
     }
-    var SPEAKER_INPUTS = [['name', 'Name (as on poster)'], ['its', 'ITS ID'], ['credentials', 'Qualifications'], ['designation', 'Current role'], ['institution', 'Hospital or institution'], ['city', 'City, country'], ['whatsapp', 'WhatsApp'], ['email', 'Email'], ['tracks', 'Areas'], ['topicTitle', 'Proposed title'], ['takeaways', 'Takeaways'], ['format', 'Format'], ['duration', 'Length'], ['preferredDays', 'Preferred days'], ['resources', 'Will share slides'], ['recordingConsent', 'Recording consent'], ['bio', 'Bio']];
+    var SPEAKER_INPUTS = [['name', 'Name (as on poster)'], ['its', 'ITS ID'], ['credentials', 'Qualifications'], ['designation', 'Current role'], ['institution', 'Hospital or institution'], ['city', 'City, country'], ['whatsapp', 'WhatsApp'], ['email', 'Email'], ['tracks', 'Areas'], ['topicTitle', 'Proposed title'], ['takeaways', 'Takeaways'], ['format', 'Format'], ['duration', 'Length'], ['preferredDays', 'Preferred days']];
     function editSpeaker(id) {
       var s = id ? Object.assign({}, byId(D.speakers, id)) : { status: 'Invited' };
+      var fmtOpts = listNames(adminLists(), 'formats', 'admin', s.format);
       $('#modal').innerHTML = '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="sh"><form class="card" id="spForm" novalidate><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="sh" style="margin:0">' + (s.id ? 'Edit speaker' : 'Add speaker') + '</h2><button type="button" class="ghost small" onclick="closeModal()">Close</button></div>' +
-        '<div class="formgrid">' + SPEAKER_INPUTS.filter(function (f) { return f[0] !== 'bio' && f[0] !== 'takeaways'; }).map(function (f) { return '<div><label for="s_' + f[0] + '">' + f[1] + '</label><input type="text" id="s_' + f[0] + '" name="' + f[0] + '" value="' + esc(s[f[0]]) + '"></div>'; }).join('') +
+        '<div class="formgrid">' + SPEAKER_INPUTS.filter(function (f) { return f[0] !== 'bio' && f[0] !== 'takeaways' && f[0] !== 'format'; }).map(function (f) { return '<div><label for="s_' + f[0] + '">' + f[1] + '</label><input type="text" id="s_' + f[0] + '" name="' + f[0] + '" value="' + esc(s[f[0]]) + '"></div>'; }).join('') +
+        '<div><label for="s_format">Format</label><select id="s_format" name="format"><option value="">Choose…</option>' + fmtOpts.map(function (fm) { return '<option' + (fm === s.format ? ' selected' : '') + '>' + esc(fm) + '</option>'; }).join('') + '</select></div>' +
         '<div><label for="s_status">Status</label><select id="s_status" name="status">' + SPEAKER_STATUSES.map(function (st) { return '<option' + (st === s.status ? ' selected' : '') + '>' + st + '</option>'; }).join('') + '</select></div></div>' +
         '<div><label for="s_takeaways">Takeaways</label><textarea id="s_takeaways" name="takeaways">' + esc(s.takeaways) + '</textarea></div>' +
         '<div><label for="s_bio">Bio</label><textarea id="s_bio" name="bio">' + esc(s.bio) + '</textarea></div>' +
@@ -1056,6 +1467,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         e.preventDefault();
         var f = e.target.elements, o = { id: s.id || '' };
         SPEAKER_INPUTS.forEach(function (x) { o[x[0]] = f[x[0]].value; });
+        o.bio = f.bio.value;
         o.status = f.status.value;
         readImage($('#s_photo').files[0], 1000).then(function (p) {
           if (p) o.photo = { name: p.name, mime: p.mime, b64: p.b64 };
@@ -1082,14 +1494,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<section class="card"><h2>Sessions</h2><div class="scroll"><table><thead><tr><th>Session</th><th style="text-align:right">Registered</th><th style="text-align:right">Joined</th><th style="text-align:right">Stayed</th><th style="text-align:right">Rating</th><th class="noprint"></th></tr></thead><tbody>' +
         rows.map(function (r) {
           var s = r.s, st = r.st;
-          return '<tr><td><b>' + esc(eventLabel(s)) + '</b>: ' + esc(s.title) + '<div class="hint">' + esc(s.speakerName) + ' · ' + esc(shortDate(s.date)) + '</div></td><td style="text-align:right">' + (st.regs.length || '–') + '</td><td style="text-align:right">' + esc(s.peak || '–') + '</td>' +
+          return '<tr><td><b>' + esc(eventLabel(s)) + '</b>: ' + esc(s.title) + '<div class="hint">' + esc([speakerNamesText(s), areaDisplay(s.track), shortDate(s.date)].filter(Boolean).join(' · ')) + '</div></td><td style="text-align:right">' + (st.regs.length || '–') + '</td><td style="text-align:right">' + esc(s.peak || '–') + '</td>' +
             '<td style="text-align:right">' + (num(s.endCount) !== null && num(s.peak) ? Math.round(num(s.endCount) / num(s.peak) * 100) + '%' : '–') + '</td><td style="text-align:right;font-weight:600">' + (st.avg === null ? '–' : st.avg.toFixed(1)) + '</td>' +
             '<td class="noprint" style="text-align:right"><button class="ghost small" onclick="UI.report.open=\'' + esc(s.id) + '\';redraw()">Details</button></td></tr>';
         }).join('') + '</tbody></table></div><p class="hint" style="margin:10px 0 0">Attendance comes from the Zoom report entered on each session. Talks held before this platform have no records.</p></section>';
       var o = R.open && byId(D.sessions, R.open);
       if (o) {
         var st = stats(o), list2 = function (items) { return items.length ? '<ul style="margin:0;padding-left:18px">' + items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p class="hint">None.</p>'; };
-        html += '<section class="card stack"><div style="display:flex;justify-content:space-between;gap:12px"><div><h2 style="margin:0">' + esc(eventLabel(o)) + ': ' + esc(o.title) + '</h2><p class="muted" style="margin:4px 0 0">' + esc(o.speakerName) + ' · ' + esc(prettyDate(o.date, true)) + '</p></div><button class="ghost small noprint" onclick="UI.report.open=null;redraw()">Close</button></div>' +
+        html += '<section class="card stack"><div style="display:flex;justify-content:space-between;gap:12px"><div><h2 style="margin:0">' + esc(eventLabel(o)) + ': ' + esc(o.title) + '</h2><p class="muted" style="margin:4px 0 0">' + esc(speakerNamesText(o)) + ' · ' + esc(prettyDate(o.date, true)) + '</p></div><button class="ghost small noprint" onclick="UI.report.open=null;redraw()">Close</button></div>' +
           '<div class="cols"><div class="c2"><div><h3>Registrants by year</h3>' + bars(tally(st.regs, 'year')) + '</div><div><h3>By course</h3>' + bars(tally(st.regs, 'course')) + '</div></div>' +
           '<div class="c3"><div><h3>Questions sent in</h3>' + list2(qGroups(o).map(function (q) { return q.text + (q.count > 1 ? ' (×' + q.count + ')' : ''); })) + '</div>' +
           '<div><h3>What students will do differently</h3>' + list2(st.fb.map(function (r) { return r.action; }).filter(Boolean)) + '</div>' +
@@ -1100,8 +1512,63 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     };
 
     /* ----------------------------------------------------------- settings */
+    var LIST_META = [
+      ['formats', 'Formats', 'How a session is run and how many speakers it allows.'],
+      ['areas', 'Areas', 'What the session is about. Keep 8–12 active areas for clear survey results.'],
+      ['courses', 'Courses', 'Shown on the student survey and registration form.'],
+      ['years', 'Years', 'Shown on the student survey and registration form.']
+    ];
+    function usedSet(key) {
+      var used = {}, mark = function (v) { var t = String(v || '').trim().toLowerCase(); if (t) used[t] = (used[t] || 0) + 1; };
+      if (key === 'formats') {
+        D.sessions.forEach(function (s) { mark(s.format); });
+        D.topics.forEach(function (t) { mark(t.format); });
+        D.speakers.forEach(function (sp) { mark(sp.format); });
+      } else if (key === 'areas') {
+        D.sessions.forEach(function (s) { splitAreas(s.track).forEach(mark); });
+        D.topics.forEach(function (t) { splitAreas(t.track).forEach(mark); });
+        D.speakers.forEach(function (sp) { splitAreas(sp.tracks).forEach(mark); });
+        D.survey.forEach(function (sv) { splitAreas(sv.tracks).forEach(mark); });
+      } else if (key === 'courses') {
+        D.survey.forEach(function (sv) { mark(sv.course); });
+        D.registrations.forEach(function (r) { mark(r.course); });
+      } else if (key === 'years') {
+        D.survey.forEach(function (sv) { mark(sv.year); });
+        D.registrations.forEach(function (r) { mark(r.year); });
+      }
+      return used;
+    }
     VIEWS.settings = function () {
-      var html = '<header class="ph"><h1>Settings</h1></header>' +
+      if (!UI.listsDraft) UI.listsDraft = normalizeLists(adminLists());
+      var k = UI.listTab || 'formats', items = UI.listsDraft[k] || [], used = usedSet(k), isFmt = k === 'formats';
+      var meta = LIST_META.filter(function (m) { return m[0] === k; })[0];
+      var listsHtml = '<section class="card stack" style="gap:14px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><h2 style="margin:0">Lists</h2><p class="hint" style="margin:2px 0 0">Edit the options shown across forms, sessions, posters and captions.</p></div>' +
+        '<div class="actions">' + (UI.listsDirty ? '<button class="ghost small" onclick="UI.listsDraft=null;UI.listsDirty=false;redraw()">Discard</button>' : '') + '<button class="small" id="saveListsBtn">Save lists</button></div></div>' +
+        '<div class="subtabs">' + LIST_META.map(function (m) {
+          return '<button type="button" class="ghost small' + (m[0] === k ? ' on' : '') + '" onclick="UI.listTab=\'' + m[0] + '\';redraw()">' + m[1] + '</button>';
+        }).join('') + '</div>' +
+        '<p class="hint" style="margin:0">' + esc(meta[2]) + ' <b>Active</b> = shown everywhere · <b>Paused</b> = hidden on public forms · <b>Archived</b> = kept only on past records.</p>' +
+        '<div id="listRows">' + items.map(function (it, i) {
+          var useCnt = used[it.name.toLowerCase()] || 0;
+          return '<div class="lrow' + (it.state === 'archived' ? ' arch' : '') + '" data-i="' + i + '">' +
+            '<div style="display:flex;gap:4px"><button type="button" class="ghost small l-up" title="Move up" ' + (i === 0 ? 'disabled' : '') + '>↑</button>' +
+            '<button type="button" class="ghost small l-dn" title="Move down" ' + (i === items.length - 1 ? 'disabled' : '') + '>↓</button></div>' +
+            '<input type="text" class="l-name" aria-label="Name" value="' + esc(it.name) + '" placeholder="Name" style="flex:2 1 160px">' +
+            '<input type="text" class="l-desc" aria-label="Description" value="' + esc(it.desc) + '" placeholder="Short description (optional)" style="flex:3 1 200px">' +
+            (isFmt ? '<div style="display:flex;align-items:center;gap:4px"><span class="hint">Spk</span><input type="number" class="l-min" min="1" max="8" value="' + (it.min || 1) + '" style="width:54px" title="Min speakers">–<input type="number" class="l-max" min="1" max="8" value="' + (it.max || 1) + '" style="width:54px" title="Max speakers"></div>' : '') +
+            '<select class="l-state" aria-label="State" style="width:auto">' + ['active', 'paused', 'archived'].map(function (st) {
+              return '<option value="' + st + '"' + (it.state === st ? ' selected' : '') + '>' + st.charAt(0).toUpperCase() + st.slice(1) + '</option>';
+            }).join('') + '</select>' +
+            (useCnt ? '<span class="hint" style="min-width:64px;text-align:center" title="Used by ' + useCnt + ' record(s) — pause or archive instead of deleting">In use (' + useCnt + ')</span>' : '<button type="button" class="danger small l-del" aria-label="Delete">×</button>') +
+            '</div>';
+        }).join('') + '</div>' +
+        '<form id="addListForm" style="display:flex;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line-2)">' +
+        '<input type="text" id="newItemName" placeholder="Add new ' + meta[1].toLowerCase().slice(0, -1) + '…" style="flex:2 1 160px">' +
+        '<input type="text" id="newItemDesc" placeholder="Short description (optional)" style="flex:3 1 200px">' +
+        (isFmt ? '<input type="number" id="newItemMin" min="1" max="8" value="1" style="width:60px" title="Min speakers"><input type="number" id="newItemMax" min="1" max="8" value="1" style="width:60px" title="Max speakers">' : '') +
+        '<button type="submit" class="ghost">+ Add</button></form></section>';
+
+      var html = '<header class="ph"><h1>Settings</h1></header>' + listsHtml +
         '<section class="card"><h2 style="margin-bottom:2px">Links</h2><p class="hint">Public pages, plus any links your team uses (recordings folder, WhatsApp group).</p>' +
         linkRow('Student needs survey', url('survey')) + linkRow('Speaker form', url('speaker')) + linkRow('Past sessions', url('library')) +
         D.links.map(function (l) { return linkRow(l.label, l.url, l.id); }).join('') +
@@ -1113,6 +1580,57 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           '<div><label>Admin key</label><p class="hint">Give the admin key to your team. Replace it when someone leaves; the old key stops working at once.</p><button class="danger" onclick="rotateKey()">Replace admin key</button></div></section>';
       }
       view.innerHTML = html;
+
+      var syncDraft = function () {
+        $all('#listRows .lrow').forEach(function (row, idx) {
+          var it = items[idx]; if (!it) return;
+          it.name = row.querySelector('.l-name').value.trim();
+          it.desc = row.querySelector('.l-desc').value.trim();
+          it.state = row.querySelector('.l-state').value;
+          if (isFmt) {
+            it.min = Math.min(8, Math.max(1, parseInt(row.querySelector('.l-min').value, 10) || 1));
+            it.max = Math.min(8, Math.max(it.min, parseInt(row.querySelector('.l-max').value, 10) || 1));
+          }
+        });
+      };
+      $all('#listRows input, #listRows select').forEach(function (el) {
+        el.oninput = function () { syncDraft(); UI.listsDirty = true; };
+        el.onchange = function () { syncDraft(); UI.listsDirty = true; if (el.classList.contains('l-state')) redraw(); };
+      });
+      $all('#listRows .l-up').forEach(function (b) {
+        b.onclick = function () { syncDraft(); var i = parseInt(b.closest('.lrow').dataset.i, 10); if (i > 0) { var tmp = items[i - 1]; items[i - 1] = items[i]; items[i] = tmp; UI.listsDirty = true; redraw(); } };
+      });
+      $all('#listRows .l-dn').forEach(function (b) {
+        b.onclick = function () { syncDraft(); var i = parseInt(b.closest('.lrow').dataset.i, 10); if (i < items.length - 1) { var tmp = items[i + 1]; items[i + 1] = items[i]; items[i] = tmp; UI.listsDirty = true; redraw(); } };
+      });
+      $all('#listRows .l-del').forEach(function (b) {
+        b.onclick = function () { syncDraft(); var i = parseInt(b.closest('.lrow').dataset.i, 10); items.splice(i, 1); UI.listsDirty = true; redraw(); };
+      });
+      $('#addListForm').onsubmit = function (e) {
+        e.preventDefault(); syncDraft();
+        var nm = $('#newItemName').value.trim(); if (!nm) return toast('Enter a name');
+        if (items.some(function (x) { return x.name.toLowerCase() === nm.toLowerCase(); })) return toast('Already in this list');
+        var it = { name: nm, desc: $('#newItemDesc').value.trim(), state: 'active' };
+        if (isFmt) {
+          it.min = Math.min(8, Math.max(1, parseInt($('#newItemMin').value, 10) || 1));
+          it.max = Math.min(8, Math.max(it.min, parseInt($('#newItemMax').value, 10) || 1));
+        }
+        items.push(it); UI.listsDirty = true; redraw();
+      };
+      $('#saveListsBtn').onclick = function () {
+        syncDraft();
+        var cleanDraft = normalizeLists(UI.listsDraft);
+        for (var j = 0; j < LIST_META.length; j++) {
+          var lk = LIST_META[j][0];
+          if (!cleanDraft[lk].some(function (x) { return x.state === 'active'; })) return toast('Keep at least one active item in ' + LIST_META[j][1]);
+        }
+        var btn = $('#saveListsBtn'); btn.disabled = true; btn.textContent = 'Saving…';
+        api('saveLists', cleanDraft).then(function (saved) {
+          D.config.lists = JSON.stringify(saved);
+          UI.listsDraft = normalizeLists(saved); UI.listsDirty = false;
+          toast('Lists saved'); redraw();
+        }).catch(function (err) { btn.disabled = false; btn.textContent = 'Save lists'; fail(err); });
+      };
       $('#lkForm').onsubmit = function (e) { e.preventDefault(); api('saveLink', { label: $('#lkLabel').value, url: $('#lkUrl').value }).then(function () { toast('Link added'); refresh(); }).catch(fail); };
     };
     function delLink(id) { if (confirm('Remove this link?')) api('deleteLink', id).then(refresh).catch(fail); }
